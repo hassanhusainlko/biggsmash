@@ -5,10 +5,10 @@
 {% block description %}Strategic branding, marketing and multi-channel communication for individuals, government institutions and businesses since 2022.{% endblock %}
 {% block body_class %}dark-hero{% endblock %}
 
-{% block intro %}
+{% block intro %}{% if show_intro %}
 <div id="intro"><div class="intro-stage"><video src="{% static 'assets/Biggsmash_LOGO.mp4' %}" muted playsinline preload="auto"></video></div><button type="button" class="intro-skip">Skip intro</button></div>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('intro').remove()}else{document.documentElement.classList.add('intro-on')}</script>
-{% endblock %}
+{% endif %}{% endblock %}
 
 {% block content %}
 <!-- 01 HERO — full-bleed photo slides, masked uppercase headline, slide indicators -->
@@ -126,3 +126,5 @@
   </div>
 </section>
 {% endblock %}
+
+{% block extra_js %}{% include 'laureate/_popup.html' %}{% endblock %}

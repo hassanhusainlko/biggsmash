@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "blog",
     "career",
     "contact",
+    "laureate",
 ]
 
 SITE_ID = 1

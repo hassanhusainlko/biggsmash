@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}The Bihar Laureate — From Grassroots Grit to Global Stages{% endblock %}
+{% block description %}The Bihar Laureate — inaugural edition, March 2027, Patna. Celebrating self-made grassroots champions and iconic figures from across the 38 districts of Bihar.{% endblock %}
+{% block body_class %}dark-hero{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there any fee to nominate someone or receive the award?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Bihar Laureate is strictly merit-based. There are zero nomination fees, processing charges, or table-booking requirements for nominees or awardees."}}, {"@type": "Question", "name": "Can someone living outside Bihar be nominated?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, provided they hail from Bihar and their journey reflects grassroots grit, perseverance, and impact that brings pride to the state."}}, {"@type": "Question", "name": "What happens if a grassroots achiever does not have internet access to apply?", "acceptedAnswer": {"@type": "Answer", "text": "Our 38-District Ground Sourcing Team actively scouts and documents stories on the ground across every district, and any citizen, journalist, or neighbor can submit a nomination on their behalf."}}, {"@type": "Question", "name": "Who makes the final decision on the awardees?", "acceptedAnswer": {"@type": "Answer", "text": "After thorough ground verification by the curatorial team, the final cohort is selected exclusively by our independent 3-Member Esteemed Jury (comprising a Journalist, a National Padma Awardee, and a Social Worker/Grassroots Leader)."}}]}</script>
+{% endblock %}
+
+{% block content %}
+<!-- HERO — The Bihar Laureate -->
+<section class="hero2 laureate-hero" aria-label="The Bihar Laureate">
+  <div class="slides" data-parallax="0.18">
+    <div class="slide on" role="img" aria-label="Patna, the host city" style="background-image:url({% static 'assets/img/patna.jpg' %});background-position:center 45%"></div>
+  </div>
+  <div class="shade"></div>
+  <div class="wrap hero2-in">
+    <div class="hero2-copy">
+      <div class="eyebrow" data-reveal="up">Inaugural Edition · March 2027 · Patna (Ancient Pataliputra)</div>
+      <h1 class="uc hl"><span class="mask"><span>The Bihar</span></span><span class="mask"><span style="--i:1">Laureate<b>.</b></span></span></h1>
+      <p class="laureate-tag" data-reveal="up" data-i="2">From Grassroots Grit to <em>Global Stages</em></p>
+      <p class="hero2-sub" data-reveal="up" data-i="3">Across the 38 districts of Bihar, ordinary individuals are achieving what once seemed impossible—forging excellence out of adversity, lifting communities, and carrying the spirit of this historic land onto national and global pedestals. The Bihar Laureate brings their untold stories into the light, uniting self-made grassroots champions and iconic figures on one dignified stage of earned respect.</p>
+      <div class="cta" data-reveal="up" data-i="4"><a class="btn" href="{% url 'laureate_nominate' %}">Submit a Nomination <span>→</span></a></div>
+    </div>
+  </div>
+  <div class="hero2-foot"><span>38 districts · One stage</span><span>March 2027 · Patna</span></div>
+</section>
+
+<!-- MILESTONE TICKER -->
+<section class="lticker" aria-label="Key milestones">
+  <div class="lticker-track">
+    <ul><li><b>Nominations Open:</b> December 1, 2026</li><li class="sep" aria-hidden="true">✦</li><li><b>Outreach Scope:</b> All 38 Districts of Bihar</li><li class="sep" aria-hidden="true">✦</li><li><b>Selection Standard:</b> 100% Merit-Based • Zero Entry Fee</li><li class="sep" aria-hidden="true">✦</li><li><b>Conferral Gala:</b> March 2027 • Patna, Bihar</li><li class="sep" aria-hidden="true">✦</li></ul>
+    <ul aria-hidden="true"><li><b>Nominations Open:</b> December 1, 2026</li><li class="sep" aria-hidden="true">✦</li><li><b>Outreach Scope:</b> All 38 Districts of Bihar</li><li class="sep" aria-hidden="true">✦</li><li><b>Selection Standard:</b> 100% Merit-Based • Zero Entry Fee</li><li class="sep" aria-hidden="true">✦</li><li><b>Conferral Gala:</b> March 2027 • Patna, Bihar</li><li class="sep" aria-hidden="true">✦</li></ul>
+  </div>
+  <p class="lticker-credit"><span class="cr">An Initiative by <b>Biggsmash Outreach Pvt. Ltd.</b></span> <span class="sep" aria-hidden="true">|</span> <span class="cr">Conceptualised and Curated by <b>Prasun Kumar</b></span></p>
+</section>
+
+<!-- SECTION II — Stature is earned -->
+<section class="pad">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 data-slide="left">Stature is earned.<br><em>Never bought.</em></h2>
+      <p class="lead" data-reveal="up">Every society is shaped by the stories it chooses to celebrate. For too long, public narratives around Bihar have overlooked the quiet resilience, discipline, and brilliance unfolding in rural workshops, makeshift training grounds, small-town classrooms, and grassroots movements.</p>
+    </div>
+    <div class="eyebrow" data-reveal="up" style="margin-bottom:28px">Three Pillars</div>
+    <div class="offers pillars">
+      <article class="offer d" data-flip data-i="0"><small>01</small><div><h3>Bringing Grassroots Grit to Light</h3><p>We honor individuals who walked through real hardship and achieved what seemed impossible—turning personal perseverance into collective pride for every Bihari.</p></div></article>
+      <article class="offer" data-flip data-i="1"><small>02</small><div><h3>The Equal Pedestal Standard</h3><p>Whether a self-made para-athlete from a remote village or a nationally acclaimed cultural custodian, every inductee receives the exact same trophy, cinematic documentation, and institutional respect.</p></div></article>
+      <article class="offer s" data-flip data-i="2"><small>03</small><div><h3>Positivity Through Lived Proof</h3><p>Inspiration is strongest when it is real. By placing authentic journeys before the people of Bihar, we aim to spark ambition, self-belief, and constructive momentum across generations.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION III — Curator's note -->
+<section class="dark pad lquote">
+  <div class="wrap">
+    <figure>
+      <blockquote data-reveal="up">“The Bihar Laureate was conceived with a singular conviction: true stature does not need to shout to deserve a global stage. When we honour those who turned adversity into excellence, we give every young mind in Bihar living proof of what they can <em>become.</em>”</blockquote>
+      <figcaption data-reveal="up" data-i="2"><b>Prasun Kumar</b><span>Conceptualiser &amp; Curator, The Bihar Laureate</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SECTION IV — Four-stage selection journey -->
+<section class="pad sandbg ljourney" aria-labelledby="processTitle">
+  <div class="wrap">
+    <div class="sechead">
+      <div><div class="eyebrow" data-reveal="up">The Process</div><h2 id="processTitle" style="margin-top:18px" data-slide="left">A transparent, four-stage<br><em>selection architecture.</em></h2></div>
+      <p class="lead" data-reveal="up">Credibility is the foundation of institutional respect. The Bihar Laureate operates on a strict <b>Zero-Fee, Merit-First Charter</b>—neither nominees nor awardees are ever charged nomination, participation, or trophy fees.</p>
+    </div>
+    <ul class="charter" data-reveal="up">
+      <li><b>₹0</b> Nomination fee</li>
+      <li><b>₹0</b> Participation fee</li>
+      <li><b>₹0</b> Trophy fee</li>
+      <li><b>100%</b> Merit-based</li>
+    </ul>
+
+    <div class="route" id="route">
+      <div class="route-line" aria-hidden="true"><i class="route-fill"></i><span class="traveller"></span></div>
+      <ol>
+        <li class="cp">
+          <div class="cp-pin" aria-hidden="true">01</div>
+          <span class="cp-ghost" aria-hidden="true">01</span>
+          <div class="cp-card">
+            <small>Stage 01 · Opens Dec 1, 2026</small>
+            <h3>Dual-Track Sourcing</h3>
+            <div class="tracks">
+              <div><span class="tag">Track A</span><h4>38-District Ground Scouting</h4><p>Dedicated field researchers and regional correspondents identify grassroots achievers across all 38 districts.</p></div>
+              <div><span class="tag">Track B</span><h4>Digital Portal</h4><p>Open public and self-nominations via our official website.</p><a class="cp-link" href="{% url 'laureate_nominate' %}">Submit a Nomination →</a></div>
+            </div>
+          </div>
+        </li>
+        <li class="cp">
+          <div class="cp-pin" aria-hidden="true">02</div>
+          <span class="cp-ghost" aria-hidden="true">02</span>
+          <div class="cp-card">
+            <small>Stage 02</small>
+            <h3>Ground Verification &amp; Fact-Checking</h3>
+            <p>Every shortlisted entry undergoes primary verification—validating milestones, awards, community impact, and local references to eliminate unsubstantiated claims.</p>
+          </div>
+        </li>
+        <li class="cp">
+          <div class="cp-pin" aria-hidden="true">03</div>
+          <span class="cp-ghost" aria-hidden="true">03</span>
+          <div class="cp-card">
+            <small>Stage 03</small>
+            <h3>Dossier Curation</h3>
+            <p>Verified journeys are compiled into standardised, neutral impact dossiers detailing the nominee's adversity, breakthrough, and measurable contribution.</p>
+          </div>
+        </li>
+        <li class="cp">
+          <div class="cp-pin" aria-hidden="true">04</div>
+          <span class="cp-ghost" aria-hidden="true">04</span>
+          <div class="cp-card">
+            <small>Stage 04</small>
+            <h3>The Esteemed Jury Conclave</h3>
+            <p>Our independent 3-Member Jury reviews the verified dossiers in closed deliberation to select the final 2027 Bihar Laureate Cohort.</p>
+          </div>
+        </li>
+        <li class="cp finish">
+          <div class="cp-pin" aria-hidden="true">★</div>
+          <div class="cp-card">
+            <small>Destination · March 2027 · Patna</small>
+            <h3>The 2027 Bihar Laureate Cohort</h3>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION V — The jury -->
+<section class="dark pad ljury" aria-labelledby="juryTitle">
+  <div class="wrap">
+    <div class="sechead">
+      <div><div class="eyebrow" data-reveal="up">The Esteemed Jury</div><h2 id="juryTitle" style="margin-top:18px" data-slide="left">Guarding the standard<br>of <em>excellence.</em></h2></div>
+      <p class="lead" data-reveal="up">Final awardees are selected exclusively post verification and due process by an independent 3-Member Esteemed Jury, combining journalistic rigor, national stature, and grassroots wisdom.</p>
+    </div>
+    <ul class="seats"><li class="seat" data-reveal="up" data-i="0"><span class="seat-em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v10a2 2 0 0 1-2 2h-2"/><path d="M8 8h4M8 12h4M8 16h4"/></svg></span><small>Seat I</small><h3>Journalistic Rigor</h3><p class="seat-role">A Journalist</p></li><li class="seat" data-reveal="up" data-i="1"><span class="seat-em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><small>Seat II</small><h3>National Stature</h3><p class="seat-role">A National Padma Awardee</p></li><li class="seat" data-reveal="up" data-i="2"><span class="seat-em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"/><path d="M12 11c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg></span><small>Seat III</small><h3>Grassroots Wisdom</h3><p class="seat-role">A Social Worker / Grassroots Leader</p></li></ul>
+  </div>
+</section>
+
+<!-- SECTION VI — Areas of recognition -->
+<section class="pad lareas" aria-labelledby="areasTitle">
+  <div class="wrap">
+    <div class="sechead">
+      <div><div class="eyebrow" data-reveal="up">Areas of Recognition</div><h2 id="areasTitle" style="margin-top:18px" data-slide="left">Honoring mastery across<br><em>six pillars.</em></h2></div>
+      <p class="lead" data-reveal="up">Rather than commercial “Best Of” awards, every inductee is conferred the permanent, equal-stature title of <b>2027 Bihar Laureate</b> in their respective domain.</p>
+    </div>
+    <div class="areas"><article class="area" data-reveal="up" data-i="0"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 3L12 9l3.5-6"/><path d="M12 12.5v5"/></svg></span><small>01</small></div><h3>Sporting Grit &amp; Athletic Excellence</h3><p>Honoring Olympic, Paralympic, and international/national medalists who overcame resource scarcity to bring sporting glory to India.</p></article><article class="area" data-reveal="up" data-i="1"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span><small>02</small></div><h3>Grassroots Innovation &amp; Enterprise</h3><p>Honoring self-made entrepreneurs, rural engineers, and small-town builders creating livelihoods and scalable solutions from Bihar.</p></article><article class="area" data-reveal="up" data-i="2"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><small>03</small></div><h3>Education, Knowledge &amp; Social Upliftment</h3><p>Honoring educators, mentors, and community builders expanding access to learning, dignity, and opportunity.</p></article><article class="area" data-reveal="up" data-i="0"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><small>04</small></div><h3>Arts, Folk Heritage &amp; Cultural Stewardship</h3><p>Honoring master artisans, musicians, storytellers, and cultural custodians preserving and globalizing Bihar’s living traditions.</p></article><article class="area" data-reveal="up" data-i="1"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></span><small>05</small></div><h3>Public Service, Valor &amp; Civic Courage</h3><p>Honoring individuals who demonstrated extraordinary personal courage, humanitarian service, or environmental stewardship.</p></article><article class="area marquee" data-reveal="up" data-i="2"><div class="area-top"><span class="area-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 22h14"/></svg></span><small>06</small></div><span class="area-badge">Marquee Honor</span><h3>The Lifetime Laureate</h3><p>A marquee honor celebrating a towering figure whose multi-decade contribution has permanently elevated Bihar’s stature.</p></article></div>
+  </div>
+</section>
+
+<!-- PARTNER WITH PURPOSE -->
+<section class="lpartner" aria-labelledby="partnerTitle">
+  <span class="lpartner-ghost" data-parallax="-0.3" aria-hidden="true">partner</span>
+  <div class="wrap lpartner-in">
+    <div>
+      <div class="eyebrow" data-reveal="up">Partner with Purpose</div>
+      <h2 id="partnerTitle" style="margin-top:18px" data-slide="left">Align your brand with Bihar’s most <em>inspiring stories.</em></h2>
+    </div>
+    <a class="btn" href="{% url 'laureate_partner' %}" data-reveal="zoom">Partner with us <span>→</span></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad sandbg lfaq" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap lfaq-grid">
+    <div class="lfaq-head">
+      <div class="eyebrow" data-reveal="up">FAQ</div>
+      <h2 id="faqTitle" style="margin-top:18px" data-slide="left">Questions,<br><em>answered.</em></h2>
+      <p style="margin-top:32px" data-reveal="up"><a class="btn" href="{% url 'laureate_nominate' %}">Submit a Nomination <span>→</span></a></p>
+    </div>
+    <div class="faqs">
+      <details class="faq" open data-reveal="up" data-i="0">
+        <summary><span class="faq-n">01</span><h3>Is there any fee to nominate someone or receive the award?</h3><span class="faq-x" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>No. The Bihar Laureate is strictly merit-based. There are zero nomination fees, processing charges, or table-booking requirements for nominees or awardees.</p></div>
+      </details>
+      <details class="faq" data-reveal="up" data-i="1">
+        <summary><span class="faq-n">02</span><h3>Can someone living outside Bihar be nominated?</h3><span class="faq-x" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes, provided they hail from Bihar and their journey reflects grassroots grit, perseverance, and impact that brings pride to the state.</p></div>
+      </details>
+      <details class="faq" data-reveal="up" data-i="2">
+        <summary><span class="faq-n">03</span><h3>What happens if a grassroots achiever does not have internet access to apply?</h3><span class="faq-x" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Our 38-District Ground Sourcing Team actively scouts and documents stories on the ground across every district, and any citizen, journalist, or neighbor can submit a nomination on their behalf.</p></div>
+      </details>
+      <details class="faq" data-reveal="up" data-i="3">
+        <summary><span class="faq-n">04</span><h3>Who makes the final decision on the awardees?</h3><span class="faq-x" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>After thorough ground verification by the curatorial team, the final cohort is selected exclusively by our independent 3-Member Esteemed Jury (comprising a Journalist, a National Padma Awardee, and a Social Worker/Grassroots Leader).</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% include 'laureate/_footer.html' %}{% endblock %}
+
+{% block extra_js %}
+<script>
+(() => {
+  const route = document.getElementById('route');
+  if (!route) return;
+  const fill = route.querySelector('.route-fill'), traveller = route.querySelector('.traveller'),
+        line = route.querySelector('.route-line'), cps = [...route.querySelectorAll('.cp')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const lr = line.getBoundingClientRect(), mark = innerHeight * 0.6;
+    const p = Math.min(1, Math.max(0, (mark - lr.top) / lr.height));
+    fill.style.transform = `scaleY(${p})`;
+    traveller.style.top = `${p * 100}%`;
+    cps.forEach((cp) => {
+      const pr = cp.querySelector('.cp-pin').getBoundingClientRect();
+      cp.classList.toggle('on', pr.top + pr.height / 2 <= mark + 1);
+    });
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+{% endblock %}

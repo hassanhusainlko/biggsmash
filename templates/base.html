@@ -28,6 +28,7 @@
     <a href="{% url 'blog_list' %}" class="{% if u == 'blog_list' or u == 'blog_detail' %}on{% endif %}">Blog</a>
   </nav>
   <div class="nav-actions">
+    <a class="btn sm laureate{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %} on{% endif %}" href="{% url 'bihar_laureate' %}">The Bihar Laureate</a>
     <a class="btn sm" href="{% url 'contact' %}">Start a project <span>→</span></a>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -46,6 +47,7 @@
       <a href="{% url 'events' %}" class="{% if u == 'events' %}on{% endif %}">Events</a>
       <a href="{% url 'career' %}" class="{% if u == 'career' or u == 'career_apply' or u == 'career_apply_job' %}on{% endif %}">Careers</a>
       <a href="{% url 'blog_list' %}" class="{% if u == 'blog_list' or u == 'blog_detail' %}on{% endif %}">Blog</a>
+      <a href="{% url 'bihar_laureate' %}" class="{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %}on{% endif %}">The Bihar Laureate</a>
     </nav>
     <a class="btn" href="{% url 'contact' %}">Start a project <span>→</span></a>
   </div>
@@ -59,6 +61,7 @@
 {% block content %}{% endblock %}
 </main>
 
+{% block footer %}
 <footer>
   <div class="cols">
     <div><a class="flogo" href="{% url 'home' %}"><img src="{% static 'assets/logo.jpg' %}" alt="Biggsmash Outreach Private Limited" width="1457" height="266"></a><p>Strategy. Creativity. Communication. Execution.</p><p>Since 2022 — a single-window communications agency.</p></div>
@@ -68,6 +71,7 @@
   </div>
   <p class="legal">© 2022–2026 Biggsmash Outreach (OPC) Pvt. Ltd. All rights reserved.</p>
 </footer>
+{% endblock %}
 
 <script src="{% static 'assets/main.js' %}"></script>
 {% block extra_js %}{% endblock %}

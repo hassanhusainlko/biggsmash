@@ -1,0 +1,42 @@
+{% load static %}
+<!-- The Bihar Laureate promo popup (home page) -->
+<dialog class="lpop" id="laureatePop" aria-labelledby="lpopTitle" aria-describedby="lpopText">
+  <div class="lpop-media" style="background-image:url({% static 'assets/img/patna.jpg' %})">
+    <form method="dialog"><button class="lpop-x" value="close" aria-label="Close">&times;</button></form>
+    <span class="lpop-pill">Nominations open Dec 1, 2026</span>
+  </div>
+  <div class="lpop-body">
+    <div class="eyebrow">Inaugural Edition · March 2027 · Patna</div>
+    <h2 id="lpopTitle">The Bihar <span>Laureate</span></h2>
+    <p class="lpop-tag">From Grassroots Grit to <em>Global Stages</em></p>
+    <p id="lpopText" class="lpop-text">Honouring self-made grassroots champions and iconic figures from all 38 districts of Bihar. Zero fee to nominate or be honored.</p>
+    <div class="lpop-cta">
+      <a class="btn" href="{% url 'bihar_laureate' %}">Explore The Bihar Laureate <span>→</span></a>
+      <a class="btn ghost" href="{% url 'laureate_nominate' %}">Submit a Nomination</a>
+    </div>
+    <form method="dialog"><button class="lpop-later" value="later">Maybe later</button></form>
+  </div>
+</dialog>
+<script>
+(() => {
+  const pop = document.getElementById('laureatePop');
+  if (!pop || typeof pop.showModal !== 'function') return;
+  const KEY = 'laureatePopSeen', DELAY = 2500;
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  const open = () => {
+    if (pop.open || document.body.classList.contains('menu-open')) return;
+    pop.showModal();
+    document.body.classList.add('lpop-open');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  };
+  pop.addEventListener('close', () => document.body.classList.remove('lpop-open'));
+  // click on the dimmed backdrop closes it
+  pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
+  // wait for the home intro video to finish, then count 2.5 s
+  const start = () => setTimeout(open, DELAY);
+  const intro = document.getElementById('intro');
+  if (!intro || !intro.isConnected) return start();
+  const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); start(); } });
+  mo.observe(intro.parentNode, { childList: true });
+})();
+</script>

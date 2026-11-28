@@ -58,9 +58,12 @@ secs.forEach((s, i) => {
 /* ---------- one-shot reveals ---------- */
 $('[data-i]').forEach((el) => el.style.setProperty('--i', el.dataset.i));
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-$('[data-reveal], .mask').forEach((el) => io.observe(el));
-// hero lines play on load
-requestAnimationFrame(() => setTimeout(() => $('.hero2 [data-reveal], .hero2 .mask').forEach((el) => el.classList.add('in')), 120));
+// hero lines are played separately (on load, or after the intro), so the observer skips them
+$('[data-reveal], .mask').forEach((el) => { if (!el.closest('.hero2')) io.observe(el); });
+// hero lines play on load — unless the logo intro is covering the page; then the intro plays them when it ends
+if (!document.documentElement.classList.contains('intro-on')) {
+  requestAnimationFrame(() => setTimeout(() => $('.hero2 [data-reveal], .hero2 .mask').forEach((el) => el.classList.add('in')), 120));
+}
 
 /* ---------- counters ---------- */
 const cio = new IntersectionObserver((es) => es.forEach((e) => {
@@ -184,8 +187,9 @@ $('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => { e.prev
   const finish = () => {
     if (done) return; done = true; clearTimeout(guard);
     intro.remove(); html.classList.remove('intro-on');
-    // replay the hero entrance now that it is visible
-    const hero = $('.hero2 [data-reveal], .hero2 .mask'); hero.forEach((el) => el.classList.remove('in'));
+    // play the hero entrance now that it is visible (it was held back while the intro covered it,
+    // so there is nothing to reset — resetting mid-way is what made the first lines jump)
+    const hero = $('.hero2 [data-reveal], .hero2 .mask');
     requestAnimationFrame(() => setTimeout(() => hero.forEach((el) => el.classList.add('in')), 60));
     kick();
   };

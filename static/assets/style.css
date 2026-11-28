@@ -478,3 +478,316 @@ body.menu-open{overflow:hidden}
 @media(hover:none){
   .hcard:hover,.post:hover,.job:hover,.srow:hover{transform:none}
 }
+/* The Bihar Laureate navbar button */
+.btn.sm.laureate{background:transparent;color:var(--ink);border-color:var(--ink);white-space:nowrap}
+.btn.sm.laureate:hover,.btn.sm.laureate.on{background:var(--signal);border-color:var(--signal);color:#fff;box-shadow:none}
+body.dark-hero header.nav:not(.stuck) .btn.sm.laureate{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+body.dark-hero header.nav:not(.stuck) .btn.sm.laureate:hover{background:#fff;border-color:#fff;color:#000}
+@media(max-width:860px){header.nav .btn.sm.laureate{display:none}}
+
+/* The Bihar Laureate hero */
+.laureate-hero .hero2-copy{max-width:min(70%,960px)}
+.laureate-tag{margin-top:22px;font-family:var(--serif);font-size:clamp(26px,3vw,44px);line-height:1.1;letter-spacing:-.01em;color:#fff}
+.laureate-tag em{color:var(--gold)}
+.laureate-hero .hero2-sub{max-width:44em}
+@media(max-width:860px){.laureate-hero .hero2-copy{max-width:100%}}
+
+/* The Bihar Laureate — select styling (nomination form) */
+select{font:400 16px var(--sans);padding:16px 44px 16px 20px;border-radius:16px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23740230' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 18px center;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+select:focus{border-color:var(--signal);box-shadow:0 0 0 3px rgba(116,2,48,.15)}
+/* The Bihar Laureate — milestone ticker */
+.lticker{background:var(--signal);color:#fff;overflow:hidden}
+.lticker-track{display:flex;width:max-content;padding-block:20px;animation:lticker 38s linear infinite}
+.lticker:hover .lticker-track{animation-play-state:paused}
+.lticker ul{display:flex;align-items:center;gap:34px;padding-right:34px;list-style:none;white-space:nowrap;font-size:clamp(15px,1.3vw,18px)}
+.lticker li b{font-weight:600;color:var(--gold)}
+.lticker li.sep{color:var(--gold);font-size:.8em}
+.lticker-credit{border-top:1px solid rgba(255,255,255,.2);padding:14px var(--pad);text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.lticker-credit b{font-weight:600;color:#fff}
+.lticker-credit .sep{margin-inline:10px;color:var(--gold)}
+@keyframes lticker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lticker-track{animation:none;width:auto;overflow-x:auto}.lticker-track ul+ul{display:none}}
+
+/* The Bihar Laureate — three pillars & curator quote */
+.offers.pillars{grid-template-columns:repeat(3,1fr)}
+.offers.pillars .offer h3{font-size:clamp(30px,3vw,44px)}
+@media(max-width:1100px){.offers.pillars{grid-template-columns:1fr}}
+.lquote figure{max-width:1100px;margin-inline:auto}
+.lquote blockquote{font-size:clamp(30px,4.2vw,60px);line-height:1.12}
+.lquote figcaption{margin-top:40px;display:flex;flex-direction:column;gap:4px;padding-left:22px;border-left:2px solid var(--gold)}
+.lquote figcaption b{font-weight:600;font-size:18px}
+.lquote figcaption span{color:var(--line);font-size:15px}
+
+/* The Bihar Laureate — four-stage selection journey (checkpoint route) */
+.ljourney .lead b{color:var(--ink);font-weight:600}
+.charter{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.charter li{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:500}
+.charter b{font:400 24px/1 var(--serif);color:var(--signal)}
+.route{position:relative;margin-top:clamp(56px,7vw,96px)}
+.route-line{position:absolute;left:50%;top:28px;bottom:28px;width:4px;translate:-50% 0;border-radius:4px;background:repeating-linear-gradient(to bottom,rgba(116,2,48,.28) 0 12px,transparent 12px 24px)}
+.route-fill{position:absolute;inset:0;border-radius:4px;background:var(--signal);transform:scaleY(0);transform-origin:50% 0;will-change:transform}
+.traveller{position:absolute;left:50%;top:0;z-index:3;width:24px;height:24px;translate:-50% -50%;border-radius:50%;background:var(--gold);border:4px solid var(--signal);box-shadow:0 0 0 8px rgba(255,204,0,.3),0 6px 18px rgba(116,2,48,.35)}
+.traveller::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(116,2,48,.35);animation:lpulse 1.8s var(--out) infinite}
+@keyframes lpulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.route ol{list-style:none;position:relative;z-index:2;display:grid;gap:clamp(48px,7vw,96px)}
+.cp{display:grid;grid-template-columns:1fr 104px 1fr;align-items:start}
+.cp-pin{grid-column:2;grid-row:1;justify-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid rgba(116,2,48,.28);font:600 15px var(--sans);color:var(--muted);transition:background .4s var(--out),border-color .4s,color .4s,box-shadow .4s,transform .4s var(--out)}
+.cp.on .cp-pin{background:var(--signal);border-color:var(--signal);color:#fff;transform:scale(1.08);box-shadow:0 0 0 10px rgba(116,2,48,.12)}
+.cp-ghost{grid-column:1;grid-row:1;justify-self:end;align-self:center;padding-right:24px;font:italic 400 clamp(90px,11vw,170px)/.8 var(--serif);color:rgba(116,2,48,.1);transition:color .5s}
+.cp.on .cp-ghost{color:rgba(116,2,48,.2)}
+.cp-card{grid-column:3;grid-row:1;position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(26px,3vw,40px);opacity:.5;transform:translateY(26px);transition:opacity .6s var(--out),transform .6s var(--out),box-shadow .6s}
+.cp.on .cp-card{opacity:1;transform:none;box-shadow:0 24px 50px -28px rgba(116,2,48,.45)}
+.cp-card::before{content:"";position:absolute;top:22px;left:-9px;width:16px;height:16px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);rotate:45deg}
+.cp:nth-child(even) .cp-card{grid-column:1}
+.cp:nth-child(even) .cp-card::before{left:auto;right:-9px;rotate:-135deg}
+.cp:nth-child(even) .cp-ghost{grid-column:3;justify-self:start;padding:0 0 0 24px}
+.cp-card small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--signal)}
+.cp-card h3{margin-top:12px;font-size:clamp(30px,3vw,44px)}
+.cp-card p{margin-top:14px;color:var(--muted)}
+.tracks{display:grid;gap:16px;margin-top:22px}
+.tracks>div{background:var(--sand);border-radius:18px;padding:20px 22px}
+.tracks .tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tracks h4{margin-top:12px;font:500 18px/1.3 var(--sans)}
+.tracks p{margin-top:6px;font-size:16px}
+.cp-link{display:inline-block;margin-top:6px;padding-block:10px;font-weight:600;color:var(--signal);border-bottom:1.5px solid currentColor}
+.cp.finish{grid-template-columns:1fr;justify-items:center;gap:22px;text-align:center}
+.cp.finish .cp-pin{grid-column:1;width:72px;height:72px;font-size:28px;color:var(--signal)}
+.cp.finish.on .cp-pin{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 12px rgba(255,204,0,.3)}
+.cp.finish .cp-card{grid-column:1;grid-row:2;max-width:560px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.cp.finish .cp-card::before{display:none}
+.cp.finish .cp-card small{color:var(--gold)}
+@media(max-width:860px){
+  .route-line{left:28px;translate:-50% 0}
+  .cp,.cp.finish{grid-template-columns:56px 1fr;gap:18px;justify-items:stretch;text-align:left}
+  .cp-pin,.cp.finish .cp-pin{grid-column:1;width:56px;height:56px}
+  .cp.finish .cp-pin{font-size:22px}
+  .cp-card,.cp:nth-child(even) .cp-card,.cp.finish .cp-card{grid-column:2;grid-row:1;max-width:none}
+  .cp-card::before,.cp:nth-child(even) .cp-card::before{left:-9px;right:auto;rotate:45deg}
+  .cp-ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){.traveller::after{animation:none}.cp-card,.cp-pin{transition:none}}
+
+/* The Bihar Laureate — jury */
+.seats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.seats::before{content:"";position:absolute;left:16.66%;right:16.66%;top:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,204,0,.6),transparent)}
+.seat{position:relative;text-align:center;padding:0 12px 40px;border-bottom:1px solid rgba(255,255,255,.15)}
+.seat-em{display:grid;place-items:center;width:116px;height:116px;margin:0 auto 26px;border-radius:50%;background:var(--ink);border:1.5px solid var(--gold);color:var(--gold);box-shadow:0 0 0 10px rgba(255,204,0,.08);position:relative;z-index:1}
+.seat-em svg{width:42px;height:42px}
+.seat small{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--line);font-weight:500}
+.seat h3{margin-top:10px;font-size:clamp(30px,3vw,44px)}
+@media(max-width:760px){.seats{grid-template-columns:1fr;gap:40px}.seats::before{display:none}}
+
+/* The Bihar Laureate — areas of recognition */
+.lareas .lead b{color:var(--ink);font-weight:600}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.area{display:flex;flex-direction:column;background:var(--sand);border-radius:28px;padding:clamp(26px,2.6vw,36px);min-height:340px;transition:background .3s var(--out),color .3s var(--out),transform .4s var(--out)}
+.area:hover{background:var(--signal);color:#fff;transform:translateY(-6px)}
+.area-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:40px}
+.area-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--signal);transition:background .3s,color .3s}
+.area:hover .area-ic{background:var(--gold);color:var(--ink)}
+.area-top small{font-size:14px;letter-spacing:.1em;font-weight:600;color:var(--muted);transition:color .3s}
+.area:hover .area-top small,.area:hover p{color:rgba(255,255,255,.85)}
+.area h3{font-size:clamp(26px,2.4vw,34px)}
+.area p{margin-top:14px;color:var(--muted);transition:color .3s}
+.area.marquee{background:var(--ink);color:#fff}
+.area.marquee .area-ic{background:var(--gold);color:var(--ink)}
+.area.marquee h3{color:var(--gold)}
+.area.marquee p,.area.marquee .area-top small{color:var(--line)}
+.area.marquee:hover{background:#1c0a12}
+.area-badge{align-self:flex-start;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:1000px){.areas{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.areas{grid-template-columns:1fr}.area{min-height:auto}}
+
+/* The Bihar Laureate — multi-step nomination form */
+.nomwrap{max-width:980px}
+.pagehero p.lead b{color:var(--ink);font-weight:600}
+.nsteps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:28px;scroll-margin-top:100px;counter-reset:s}
+.nsteps li{position:relative}
+.nsteps li::before{content:"";position:absolute;top:23px;left:50%;width:100%;height:3px;background:repeating-linear-gradient(90deg,rgba(116,2,48,.28) 0 8px,transparent 8px 16px);z-index:0}
+.nsteps li:last-child::before{display:none}
+.nsteps li.done::before{background:var(--signal)}
+.nsteps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;background:none;border:0;cursor:pointer;font:inherit;color:var(--muted);padding:0 4px}
+.nsteps b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid rgba(116,2,48,.28);font:400 22px var(--serif);color:var(--muted);transition:all .35s var(--out)}
+.nsteps span{font-size:13px;font-weight:500;line-height:1.3;text-align:center}
+.nsteps li.done b{background:var(--signal);border-color:var(--signal);color:#fff}
+.nsteps li.done b{font-size:0}.nsteps li.done b::after{content:"✓";font:600 18px var(--sans)}
+.nsteps li.on b{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.12);box-shadow:0 0 0 8px rgba(255,204,0,.28)}
+.nsteps li.on span{color:var(--ink);font-weight:600}
+.nsteps button:focus-visible b{outline:2px solid var(--signal);outline-offset:3px}
+form.nomform{gap:0;padding:clamp(26px,4vw,48px)}
+.nomform .step{border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.nomform .step+.step{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.nomform.is-stepper .step+.step{margin-top:0;padding-top:0;border-top:0}
+.nomform .step[hidden]{display:none}
+.nomform legend{grid-column:1/-1;float:left;width:100%;margin-bottom:8px;font:400 clamp(32px,3.6vw,46px)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink);outline:none}
+.nomform legend small{display:block;margin-bottom:8px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+.nomform legend+*{clear:both}
+.nomform .tp-note{font-size:.55em;color:var(--muted)}
+.nomform .wide{grid-column:1/-1}
+.nomform .fld{display:grid;gap:8px;align-content:start;min-width:0;text-transform:none;letter-spacing:0;font:inherit}
+.nomform .fl{font:600 15px/1.35 var(--sans);color:var(--ink)}
+.nomform .fl i{color:var(--signal);font-style:normal}
+.nomform .fl .opt{font-style:normal;font-weight:400;color:var(--muted)}
+.nomform .fh{font-size:14px;line-height:1.45;color:var(--muted)}
+.nomform input:not([type=radio]):not([type=checkbox]),.nomform select,.nomform textarea{width:100%;min-width:0}
+.nomform input[type=file]{padding:14px;background:#fff;cursor:pointer}
+.nomform .wc{justify-self:end;font-size:13px;color:var(--muted)}
+.nomform .wc.over{color:var(--signal);font-weight:600}
+.nomform .ferr{color:var(--signal);font-size:13px;font-weight:500}
+.nomform .links{display:grid;gap:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode{display:flex;align-items:flex-start;gap:14px;padding:20px;border-radius:18px;background:#fff;border:1.5px solid var(--line);cursor:pointer;text-transform:none;letter-spacing:0;font:400 14px/1.4 var(--sans);color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.mode b{display:block;margin-bottom:4px;font:600 16px var(--sans);color:var(--ink)}
+.mode:has(input:checked){border-color:var(--signal);box-shadow:0 0 0 3px rgba(116,2,48,.12)}
+.nomform input[type=radio],.nomform input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:2px;padding:0;accent-color:var(--signal);cursor:pointer}
+.nominator{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.nominator[hidden]{display:none}
+.selfnote{grid-column:1/-1;padding:16px 20px;border-radius:14px;background:#fff;border-left:3px solid var(--signal)}
+.declare{display:flex;align-items:flex-start;gap:14px;padding:20px;border-radius:18px;background:#fff;border:1.5px solid var(--line);text-transform:none;letter-spacing:0;font:400 15px/1.5 var(--sans);color:var(--ink);cursor:pointer}
+.declare:has(input:checked){border-color:var(--signal)}
+.stepnav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.stepnav .stepcount{margin-right:auto;font-size:14px;color:var(--muted);order:-1}
+.stepnav [hidden]{display:none}
+.nomform:not(.is-stepper) [data-prev],.nomform:not(.is-stepper) [data-next],.nomform:not(.is-stepper) .stepcount{display:none}
+.nomwrap:not(:has(.is-stepper)) .nsteps{display:none}
+.stepnav [data-submit]:disabled{opacity:.6;cursor:wait}
+.zerofee{margin-top:18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.nomdone{text-align:center;background:var(--sand);border-radius:36px;padding:clamp(36px,6vw,72px)}
+.nomdone-ic{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 24px;border-radius:50%;background:var(--signal);color:#fff;font-size:32px}
+.nomdone .lead{margin:20px auto 0}
+.nomdone-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+@media(max-width:760px){
+  .nomform .step,.nominator,.modes{grid-template-columns:1fr}
+  .nsteps span{display:none}
+  .nsteps li.on span{display:block;position:absolute;top:60px;left:50%;translate:-50% 0;white-space:nowrap}
+  .nsteps{margin-bottom:52px}
+  .nsteps li:first-child.on span{left:0;translate:none}
+  .nsteps li:last-child.on span{left:auto;right:0;translate:none}
+  .stepnav .btn{flex:1;justify-content:center}
+  .stepnav .stepcount{flex-basis:100%}
+}
+.seat-role{margin-top:8px;font-size:15px;color:var(--line)}
+
+/* The Bihar Laureate — FAQ */
+.lfaq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,96px);align-items:start}
+.lfaq-head{position:sticky;top:110px}
+.faqs{border-top:1px solid var(--line)}
+.faq{border-bottom:1px solid var(--line)}
+.faq summary{display:grid;grid-template-columns:44px 1fr 40px;gap:18px;align-items:center;padding:28px 0;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:8px}
+.faq-n{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--signal)}
+.faq h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15}
+.faq-x{position:relative;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);transition:background .25s,border-color .25s,transform .35s var(--out)}
+.faq-x::before,.faq-x::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--ink);translate:-50% -50%;transition:background .25s}
+.faq-x::after{rotate:90deg}
+.faq[open] .faq-x{background:var(--signal);border-color:var(--signal);transform:rotate(45deg)}
+.faq[open] .faq-x::before,.faq[open] .faq-x::after{background:#fff}
+.faq summary:hover .faq-x{border-color:var(--signal)}
+.faq-a{padding:0 58px 30px 62px;color:var(--muted);font-size:17px;max-width:70ch}
+@media(max-width:860px){.lfaq-grid{grid-template-columns:1fr}.lfaq-head{position:static}.faq summary{grid-template-columns:32px 1fr 36px;gap:12px}.faq-x{width:36px;height:36px}.faq-a{padding:0 0 26px 44px}}
+
+/* The Bihar Laureate — footer */
+footer.lfoot{padding:clamp(64px,8vw,110px) var(--pad) 36px;border-top:3px solid var(--gold)}
+.lfoot-in{max-width:1328px;margin:auto}
+.lfoot-tag{font:400 clamp(48px,8vw,128px)/.95 var(--serif);letter-spacing:-.03em;color:#fff;margin-bottom:clamp(48px,6vw,80px)}
+.lfoot-tag em{color:var(--gold)}
+.lfoot-cols{display:grid;grid-template-columns:1.4fr 1fr .8fr .9fr;gap:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15)}
+.lfoot-cols b{color:#fff;font-weight:500}
+footer.lfoot h4{color:var(--gold)}
+footer.lfoot .legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:860px){.lfoot-cols{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:520px){.lfoot-cols{grid-template-columns:1fr}}
+
+/* The Bihar Laureate — partner with purpose */
+.lpartner{position:relative;overflow:hidden;background:var(--signal);color:#fff;padding-block:clamp(80px,11vw,150px)}
+.lpartner-ghost{position:absolute;left:0;top:50%;translate:0 -50%;font:italic 400 clamp(160px,26vw,400px)/1 var(--serif);letter-spacing:-.05em;color:rgba(255,204,0,.12);white-space:nowrap;pointer-events:none;will-change:transform}
+.lpartner-in{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+.lpartner h2{max-width:14ch}
+.lpartner h2 em{color:var(--gold)}
+.lpartner .eyebrow{color:rgba(255,255,255,.85)}
+.lpartner .eyebrow::before{background:var(--gold)}
+.lpartner .btn{background:var(--gold);border-color:var(--gold);color:var(--ink);padding:20px 32px;font-size:17px}
+.lpartner .btn:hover{background:#fff;border-color:#fff;box-shadow:none}
+form.pform{grid-template-columns:1fr 1fr;gap:22px 18px;align-content:start}
+.pform h3{grid-column:1/-1}
+.pform .tiers{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pform .tiers .mode{align-items:center;padding:16px}
+.pform .tiers .mode b{margin:0;font-size:15px}
+.pform button.btn{justify-self:start;margin-top:6px}
+.pdone{text-align:left}.pdone .nomdone-ic{margin-left:0}.pdone .lead{margin-left:0}
+@media(max-width:600px){form.pform{grid-template-columns:1fr}.pform .tiers{grid-template-columns:1fr}.pform button.btn{justify-self:stretch;justify-content:center}}
+
+/* ---------- Responsive refinements (navbar + The Bihar Laureate pages) ---------- */
+/* Navbar: between the hamburger breakpoint and wide desktop, tighten so all items fit */
+@media(min-width:961px) and (max-width:1280px){
+  nav.links{gap:20px}
+  nav.links a{font-size:14px}
+  .nav-actions{gap:8px}
+  header.nav .btn.sm{padding:10px 14px;font-size:13px}
+  header.nav .logo img{height:36px}
+}
+@media(min-width:961px) and (max-width:1100px){
+  nav.links{gap:14px}
+  nav.links a{font-size:13.5px}
+  header.nav{gap:16px}
+}
+/* Ticker credit: stack the two credits on small screens */
+@media(max-width:640px){
+  .lticker-track{padding-block:16px}
+  .lticker-credit{font-size:11.5px;line-height:1.7;letter-spacing:.06em}
+  .lticker-credit .cr{display:block}
+  .lticker-credit .sep{display:none}
+}
+/* Journey: give cards more room on phones */
+@media(max-width:600px){
+  .route-line{left:22px}
+  .cp,.cp.finish{grid-template-columns:44px 1fr;gap:14px}
+  .cp-pin,.cp.finish .cp-pin{width:44px;height:44px;font-size:13px}
+  .cp.finish .cp-pin{font-size:18px}
+  .cp-card{padding:22px 20px;border-radius:22px}
+  .cp-card::before,.cp:nth-child(even) .cp-card::before{top:14px}
+  .cp-card h3{font-size:clamp(26px,7.4vw,32px)}
+  .tracks>div{padding:16px}
+  .charter{gap:8px}
+  .charter li{padding:10px 16px;font-size:14px}
+  .charter b{font-size:20px}
+  .seat-em{width:96px;height:96px}
+  .area-top{padding-bottom:28px}
+  .lpartner .btn{width:100%;justify-content:center}
+  .lfoot-tag{margin-bottom:40px}
+}
+/* Nomination stepper: compact checkpoints on very small phones */
+@media(max-width:380px){
+  .nsteps b{width:40px;height:40px;font-size:19px}
+  .nsteps li::before{top:19px}
+  .nsteps li.on span{top:50px;font-size:12px}
+  form.nomform,form.pform{padding:22px 18px;border-radius:26px}
+  .nomform legend{font-size:30px}
+}
+
+/* The Bihar Laureate — home page popup */
+.lpop{width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);margin:auto;padding:0;border:0;border-radius:28px;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.lpop::backdrop{background:rgba(20,10,13,.62);backdrop-filter:blur(4px)}
+.lpop[open]{animation:lpopIn .5s var(--out)}
+.lpop[open]::backdrop{animation:lpopFade .4s ease}
+@keyframes lpopIn{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes lpopFade{from{opacity:0}}
+.lpop-media{position:relative;height:190px;background-size:cover;background-position:center 45%}
+.lpop-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(116,2,48,.65))}
+.lpop-x{position:absolute;z-index:2;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;transition:transform .2s var(--out),background .2s}
+.lpop-x:hover{background:#fff;transform:rotate(90deg)}
+.lpop-pill{position:absolute;z-index:2;left:24px;bottom:18px;padding:7px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.lpop-body{padding:28px clamp(22px,5vw,40px) 22px}
+.lpop h2{margin-top:14px;font-size:clamp(44px,9vw,64px);text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.lpop h2 span{color:var(--signal)}
+.lpop-tag{margin-top:12px;font:400 clamp(22px,4.6vw,28px)/1.15 var(--serif)}
+.lpop-text{margin-top:14px;color:var(--muted);font-size:16px}
+.lpop-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.lpop-cta .btn{padding:14px 22px;font-size:15px}
+.lpop form{background:none;padding:0;border-radius:0;display:block}
+.lpop-later{display:block;margin:14px auto 0;padding:10px 16px;border:0;background:none;font:500 14px var(--sans);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lpop-later:hover{color:var(--ink)}
+body.lpop-open{overflow:hidden}
+@media(max-width:520px){.lpop-media{height:140px}.lpop-cta .btn{width:100%;justify-content:center}.lpop-body{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){.lpop[open],.lpop[open]::backdrop{animation:none}}

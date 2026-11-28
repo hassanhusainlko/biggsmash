@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Partner with Purpose — The Bihar Laureate{% endblock %}
+{% block description %}Partner with The Bihar Laureate, Patna, March 2027 — statewide media visibility, digital documentary storytelling and an influential gathering of policymakers, National awardees, industry leaders and grassroots icons.{% endblock %}
+
+{% block content %}
+<section class="pagehero">
+  <div class="blob o" data-parallax="0.5" style="width:700px;height:700px;right:-240px;top:0"></div>
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">The Bihar Laureate · Partner with Purpose</div>
+    <h1 style="margin-top:26px;font-size:clamp(44px,8vw,124px)"><span class="mask"><span>Align your brand with</span></span><span class="mask"><span style="--i:1">Bihar’s most <em>inspiring stories.</em></span></span></h1>
+    <p class="lead" data-reveal="up" data-i="3" style="max-width:68ch">Partnering with The Bihar Laureate is not a routine event sponsorship—it is an investment in narrative transformation, credible social impact, and high-stature brand affinity. Hosted in Patna in March 2027, the platform connects institutional partners with statewide media visibility, digital documentary storytelling, and an influential gathering of policymakers, National awardees, industry leaders, and grassroots icons.</p>
+    <p style="margin-top:34px" data-reveal="up" data-i="4"><a class="btn" href="#inquiry">Request the 2027 Partnership Deck <span>↓</span></a></p>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0" id="inquiry">
+  <div class="wrap cgrid">
+    <div>
+      <div class="eyebrow" data-slide="left">Partner Inquiry</div>
+      <h2 style="margin-top:18px;font-size:clamp(40px,5vw,72px)" data-slide="left">Request the 2027 <em>Partnership Deck.</em></h2>
+      <p class="lead" style="margin-top:28px;margin-bottom:40px" data-reveal="up">Share a few details and our partnerships team will send you the deck for the inaugural edition.</p>
+      <div class="det">
+        <div><span>Edition</span><b>Inaugural, March 2027</b></div>
+        <div><span>Venue</span><b>Patna, Bihar</b></div>
+        <div><span>Tiers</span><b>Title Sponsor · Powered By · Associate Partner</b></div>
+      </div>
+    </div>
+
+    {% if messages %}
+    <div class="nomdone pdone" role="status">
+      <span class="nomdone-ic" aria-hidden="true">✓</span>
+      <h2>Request <em>received.</em></h2>
+      {% for message in messages %}<p class="lead">{{ message }}</p>{% endfor %}
+    </div>
+    {% else %}
+    <form method="POST" action="#inquiry" class="nomform pform" data-slide="right">
+      {% csrf_token %}
+      <h3>Partner inquiry</h3>
+      {% include 'laureate/_field.html' with field=form.organization_name wide=True %}
+      {% include 'laureate/_field.html' with field=form.contact_person %}
+      {% include 'laureate/_field.html' with field=form.designation %}
+      {% include 'laureate/_field.html' with field=form.work_email %}
+      {% include 'laureate/_field.html' with field=form.phone %}
+      <div class="fld wide">
+        <span class="fl">Partnership interest <i aria-hidden="true">*</i></span>
+        <div class="modes tiers" role="radiogroup" aria-label="Partnership interest">
+          {% for radio in form.partnership_interest %}
+          <label class="mode" for="{{ radio.id_for_label }}">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b></span></label>
+          {% endfor %}
+        </div>
+        {% if form.partnership_interest.errors %}<span class="ferr">{{ form.partnership_interest.errors.0 }}</span>{% endif %}
+      </div>
+      <button class="btn wide" type="submit">Request the 2027 Partnership Deck <span>→</span></button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% include 'laureate/_footer.html' %}{% endblock %}

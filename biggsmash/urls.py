@@ -36,6 +36,7 @@ urlpatterns = [
     path('blog/', include('blog.urls')),
     path('career/', include('career.urls')),
     path('contact/', include('contact.urls')),
+    path('the-bihar-laureate/', include('laureate.urls')),
 
     # Legacy .html links from the original static UI design.
     path('index.html', RedirectView.as_view(pattern_name='home', permanent=True)),

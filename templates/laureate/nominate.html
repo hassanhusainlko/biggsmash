@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nominate a Grassroots Achiever — The Bihar Laureate{% endblock %}
+{% block description %}Nominations open December 1, 2026. Nominate a grassroots achiever from Bihar for The Bihar Laureate — zero fee to nominate or be honored.{% endblock %}
+
+{% block content %}
+<section class="pagehero" style="min-height:56svh">
+  <div class="blob f" data-parallax="-0.4" style="width:380px;height:380px;right:10%;top:22%"></div>
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">Nominations open December 1, 2026</div>
+    <h1 style="margin-top:26px;font-size:clamp(44px,7.4vw,112px)"><span class="mask"><span>Nominate a</span></span><span class="mask"><span style="--i:1"><em>grassroots achiever.</em></span></span></h1>
+    <p class="lead" data-reveal="up" data-i="3">Do you know someone from Bihar who achieved what seemed impossible? Or have you built an extraordinary journey through sheer perseverance? Submit a nomination below. There is <b>zero fee</b> to nominate or be honored.</p>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap nomwrap">
+
+    {% if messages %}
+    <div class="nomdone" role="status">
+      <span class="nomdone-ic" aria-hidden="true">✓</span>
+      <h2>Nomination <em>received.</em></h2>
+      {% for message in messages %}<p class="lead">{{ message }}</p>{% endfor %}
+      <p class="nomdone-cta"><a class="btn" href="{% url 'laureate_nominate' %}">Submit another nomination <span>→</span></a><a class="btn ghost" href="{% url 'bihar_laureate' %}">Back to The Bihar Laureate</a></p>
+    </div>
+    {% else %}
+
+    <ol class="nsteps" aria-label="Nomination progress">
+      <li><button type="button" data-goto="0"><b>A</b><span>Nomination Type</span></button></li>
+      <li><button type="button" data-goto="1"><b>B</b><span>Nominee Profile</span></button></li>
+      <li><button type="button" data-goto="2"><b>C</b><span>Story &amp; Impact</span></button></li>
+      <li><button type="button" data-goto="3"><b>D</b><span>Verification</span></button></li>
+      <li><button type="button" data-goto="4"><b>E</b><span>Nominator &amp; Declaration</span></button></li>
+    </ol>
+
+    <form method="POST" enctype="multipart/form-data" class="nomform" id="nomform" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors.0 }}</p>{% endif %}
+
+      <!-- PART A -->
+      <fieldset class="step" data-step="0">
+        <legend tabindex="-1"><small>Part A</small>Nomination Type</legend>
+        <div class="fld wide">
+          <span class="fl">Submission mode <i aria-hidden="true">*</i></span>
+          <div class="modes" role="radiogroup" aria-label="Submission mode">
+            {% for radio in form.submission_mode %}
+            <label class="mode" for="{{ radio.id_for_label }}">
+              {{ radio.tag }}
+              <span><b>{{ radio.choice_label }}</b>{% if radio.data.value == 'self' %}Nominating yourself{% else %}Nominating someone else{% endif %}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% if form.submission_mode.errors %}<span class="ferr">{{ form.submission_mode.errors.0 }}</span>{% endif %}
+        </div>
+        {% include 'laureate/_field.html' with field=form.discipline wide=True %}
+      </fieldset>
+
+      <!-- PART B -->
+      <fieldset class="step" data-step="1">
+        <legend tabindex="-1"><small>Part B</small>Nominee Profile</legend>
+        {% include 'laureate/_field.html' with field=form.nominee_name wide=True %}
+        {% include 'laureate/_field.html' with field=form.nominee_age %}
+        {% include 'laureate/_field.html' with field=form.nominee_gender %}
+        {% include 'laureate/_field.html' with field=form.nominee_district %}
+        {% include 'laureate/_field.html' with field=form.nominee_location %}
+        {% include 'laureate/_field.html' with field=form.nominee_phone %}
+        {% include 'laureate/_field.html' with field=form.nominee_alt_contact optional=True %}
+        {% include 'laureate/_field.html' with field=form.nominee_email wide=True label='Email address' optional=True %}
+      </fieldset>
+
+      <!-- PART C -->
+      <fieldset class="step" data-step="2">
+        <legend tabindex="-1"><small>Part C · Core Jury Evaluation Section</small>The Story &amp; Impact</legend>
+        {% include 'laureate/_field.html' with field=form.hardship wide=True label='1. What seemed impossible in their journey? (The Hardship & Context)' limit=150 %}
+        {% include 'laureate/_field.html' with field=form.breakthrough wide=True label='2. What breakthrough or milestone did they achieve?' limit=200 %}
+        {% include 'laureate/_field.html' with field=form.inspiration wide=True label='3. Why will their story inspire the people of Bihar?' limit=100 %}
+      </fieldset>
+
+      <!-- PART D -->
+      <fieldset class="step" data-step="3">
+        <legend tabindex="-1"><small>Part D</small>Verification &amp; Supporting Evidence</legend>
+        <div class="fld wide">
+          <span class="fl">Supporting links <i aria-hidden="true">*</i></span>
+          <span class="fh">News articles, YouTube videos, official federation records, or social media profiles.</span>
+          <div class="links">{{ form.link_1 }}{{ form.link_2 }}{{ form.link_3 }}</div>
+          {% for f in form %}{% if f.name == 'link_1' or f.name == 'link_2' or f.name == 'link_3' %}{% if f.errors %}<span class="ferr">{{ f.errors.0 }}</span>{% endif %}{% endif %}{% endfor %}
+        </div>
+        {% include 'laureate/_field.html' with field=form.proof_file wide=True label='Upload proof' optional=True %}
+        <div class="fld wide">
+          <span class="fl">Local reference / verifier <em class="opt">(Optional)</em></span>
+          <span class="fh">A local journalist, teacher, or community elder who can attest to their work.</span>
+        </div>
+        {% include 'laureate/_field.html' with field=form.reference_name label='Name' %}
+        {% include 'laureate/_field.html' with field=form.reference_designation label='Designation' %}
+        {% include 'laureate/_field.html' with field=form.reference_phone label='Phone number' %}
+      </fieldset>
+
+      <!-- PART E -->
+      <fieldset class="step" data-step="4">
+        <legend tabindex="-1"><small>Part E</small>Nominator Details <span class="tp-note">(If Third-Party)</span></legend>
+        <div class="nominator" id="nominatorBox">
+          {% include 'laureate/_field.html' with field=form.nominator_name %}
+          {% include 'laureate/_field.html' with field=form.nominator_relationship %}
+          {% include 'laureate/_field.html' with field=form.nominator_phone %}
+          {% include 'laureate/_field.html' with field=form.nominator_email optional=True %}
+        </div>
+        <p class="selfnote" id="selfNote" hidden>You chose <b>Self-Nomination</b>, so no nominator details are needed. Please review and confirm the declaration below.</p>
+        <label class="declare wide" for="{{ form.declaration.id_for_label }}">
+          {{ form.declaration }}
+          <span>I confirm that the information provided is accurate to the best of my knowledge and understand that selection is subject to independent verification and jury decision.</span>
+        </label>
+        {% if form.declaration.errors %}<span class="ferr wide">{{ form.declaration.errors.0 }}</span>{% endif %}
+      </fieldset>
+
+      <div class="stepnav">
+        <button type="button" class="btn ghost" data-prev>← Back</button>
+        <span class="stepcount" aria-live="polite"></span>
+        <button type="button" class="btn" data-next>Continue <span>→</span></button>
+        <button type="submit" class="btn" data-submit>Submit Official Nomination <span>→</span></button>
+      </div>
+      <p class="zerofee">Zero fee to nominate or be honored · 100% merit-based selection</p>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% include 'laureate/_footer.html' %}{% endblock %}
+
+{% block extra_js %}
+<script>
+(() => {
+  const form = document.getElementById('nomform');
+  if (!form) return;
+  form.classList.add('is-stepper');
+  const steps = [...form.querySelectorAll('.step')];
+  const pills = [...document.querySelectorAll('.nsteps [data-goto]')];
+  const prev = form.querySelector('[data-prev]'), next = form.querySelector('[data-next]'),
+        submit = form.querySelector('[data-submit]'), count = form.querySelector('.stepcount');
+  let cur = 0;
+
+  const fields = (i) => [...steps[i].querySelectorAll('input,select,textarea')].filter((el) => !el.disabled && el.type !== 'hidden');
+  const stepValid = (i, report = true) => {
+    for (const el of fields(i)) {
+      if (!el.checkValidity()) { if (report) { show(i, false); el.reportValidity(); } return false; }
+    }
+    return true;
+  };
+
+  function show(i, scroll = true) {
+    cur = i;
+    steps.forEach((s, j) => { s.hidden = j !== i; });
+    pills.forEach((b, j) => {
+      const li = b.parentElement;
+      li.classList.toggle('on', j === i);
+      li.classList.toggle('done', j < i);
+      if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    prev.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    submit.hidden = i !== steps.length - 1;
+    count.textContent = `Step ${i + 1} of ${steps.length}`;
+    if (scroll) {
+      document.querySelector('.nsteps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      steps[i].querySelector('legend').focus({ preventScroll: true });
+    }
+  }
+
+  next.addEventListener('click', () => { if (stepValid(cur)) show(cur + 1); });
+  prev.addEventListener('click', () => show(cur - 1));
+  pills.forEach((b, j) => b.addEventListener('click', () => {
+    if (j <= cur) return show(j);
+    for (let k = cur; k < j; k++) if (!stepValid(k)) return;
+    show(j);
+  }));
+  form.addEventListener('submit', (e) => {
+    for (let k = 0; k < steps.length; k++) if (!stepValid(k)) { e.preventDefault(); return; }
+    submit.disabled = true;
+  });
+
+  // Word counters (Part C)
+  form.querySelectorAll('textarea[data-max-words]').forEach((ta) => {
+    const max = +ta.dataset.maxWords, out = ta.parentElement.querySelector('.wc');
+    const sync = () => {
+      const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      out.querySelector('b').textContent = n;
+      out.classList.toggle('over', n > max);
+      ta.setCustomValidity(n > max ? `Please keep this to ${max} words or fewer.` : '');
+    };
+    ta.addEventListener('input', sync); sync();
+  });
+
+  // Proof upload size check
+  const proof = form.querySelector('input[type=file]');
+  if (proof) proof.addEventListener('change', () => {
+    const f = proof.files[0];
+    proof.setCustomValidity(f && f.size > 10 * 1024 * 1024 ? 'File must be 10 MB or smaller.' : '');
+  });
+
+  // Third-party vs self-nomination (Part E)
+  const box = document.getElementById('nominatorBox'), selfNote = document.getElementById('selfNote'),
+        tpNote = form.querySelector('.tp-note');
+  const syncMode = () => {
+    const mode = (form.querySelector('input[name=submission_mode]:checked') || {}).value;
+    const isSelf = mode === 'self';
+    box.hidden = isSelf; selfNote.hidden = !isSelf; tpNote.hidden = isSelf;
+    box.querySelectorAll('input').forEach((el) => {
+      el.disabled = isSelf;
+      if (el.dataset.thirdPartyRequired) el.required = !isSelf;
+    });
+  };
+  form.querySelectorAll('input[name=submission_mode]').forEach((r) => r.addEventListener('change', syncMode));
+  syncMode();
+
+  // Open the first step with a server-side error, otherwise Part A
+  const errStep = steps.findIndex((s) => s.querySelector('.ferr'));
+  show(errStep > -1 ? errStep : 0, errStep > -1);
+})();
+</script>
+{% endblock %}
