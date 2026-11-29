@@ -1,5 +1,5 @@
 <label class="fld{% if wide %} wide{% endif %}" for="{{ field.id_for_label }}">
-  <span class="fl">{% if label %}{{ label }}{% else %}{{ field.label }}{% endif %}{% if field.field.required %} <i aria-hidden="true">*</i>{% elif optional %} <em class="opt">(Optional)</em>{% endif %}</span>
+  <span class="fl">{% if label %}{{ label }}{% else %}{{ field.label }}{% endif %}{% if field.field.required or req %} <i aria-hidden="true">*</i>{% elif optional %} <em class="opt">(Optional)</em>{% endif %}</span>
   {% if field.help_text %}<span class="fh">{{ field.help_text }}{% if limit %} (Max {{ limit }} words){% endif %}</span>{% endif %}
   {{ field }}
   {% if limit %}<span class="wc" aria-live="polite"><b>0</b> / {{ limit }} words</span>{% endif %}

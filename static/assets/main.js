@@ -1,12 +1,12 @@
-﻿/* Biggsmash Outreach â€” shared chrome + scroll engine
+/* Biggsmash Outreach — shared chrome + scroll engine
    data-reveal="up|right|left|zoom"  one-shot reveal when entering view (data-i = stagger index)
    data-slide="right|left"           scroll-linked slide-in (reverses when scrolling back up)
-   data-flip                         tile revolves 360Â° on Y as it scrolls into view
-   data-spin="turns" [data-scope=page]  rotates with scroll (360Â° per turn)
+   data-flip                         tile revolves 360° on Y as it scrolls into view
+   data-spin="turns" [data-scope=page]  rotates with scroll (360° per turn)
    data-counter-spin="turns"         counter-rotation so labels stay upright
    data-parallax="speed"             vertical depth offset (negative = slower than page)
    data-drift="px"                   horizontal drift with scroll (marquees)
-   data-grow                         scaleX 0â†’1 as the section scrolls through
+   data-grow                         scaleX 0→1 as the section scrolls through
    data-words                        words light up as you scroll
 */
 const $ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -61,7 +61,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 // hero lines are played separately (on load, or after the intro), so the observer skips them
 $('[data-reveal], .mask').forEach((el) => { if (!el.closest('.hero2')) io.observe(el); });
 // hero lines play on load — unless the logo intro is covering the page; then the intro plays them when it ends
-if (!document.documentElement.classList.contains('intro-on')) {
+if (!document.documentElement.classList.contains('intro-on') && !document.documentElement.classList.contains('lintro-on')) {
   requestAnimationFrame(() => setTimeout(() => $('.hero2 [data-reveal], .hero2 .mask').forEach((el) => el.classList.add('in')), 120));
 }
 
@@ -76,7 +76,7 @@ $('[data-count]').forEach((el) => cio.observe(el));
 
 /* ---------- word-by-word statement ---------- */
 $('[data-words]').forEach((el) => {
-  el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w${/^(360Â°|one|roof\.?)$/i.test(w) ? ' sig' : ''}">${w}</span>`).join(' ');
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w${/^(360°|one|roof\.?)$/i.test(w) ? ' sig' : ''}">${w}</span>`).join(' ');
 });
 
 /* ---------- horizontal pinned sections ---------- */
@@ -157,9 +157,6 @@ function frame() {
 const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); frame();
 
-/* ---------- contact chips ---------- */
-$('.chips button').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); b.classList.toggle('on'); }));
-$('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); const b = f.querySelector('.btn'); b.innerHTML = 'Message ready âœ“'; }));
 
 
 /* ---------- hero slides (photo cross-fade, auto-advance, pills) ---------- */

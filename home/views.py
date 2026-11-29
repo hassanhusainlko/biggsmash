@@ -1,8 +1,8 @@
 from django.shortcuts import render
 
-# The logo intro plays only on a visitor's first visit to the home page.
+# The logo intro plays on a visitor's first visit to the home page, then not again for a day.
 INTRO_COOKIE = 'intro_seen'
-INTRO_COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # remember for one year
+INTRO_COOKIE_MAX_AGE = 60 * 60 * 24 * 1  # one day
 
 
 def home(request):

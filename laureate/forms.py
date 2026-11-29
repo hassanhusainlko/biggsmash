@@ -77,6 +77,14 @@ class NominationForm(forms.ModelForm):
             self.fields[name].widget.attrs['data-max-words'] = limit
         for name in NOMINATOR_REQUIRED:
             self.fields[name].widget.attrs['data-third-party-required'] = 'true'
+        # Mirror the server rules in the HTML so the browser can check them before submitting.
+        self.fields['nominee_age'].widget.attrs.update({'min': 1, 'max': 120, 'step': 1})
+        for name in ('nominee_phone', 'reference_phone', 'nominator_phone'):
+            self.fields[name].widget.attrs['data-phone'] = 'true'
+        self.fields['proof_file'].widget.attrs.update({
+            'data-max-bytes': MAX_PROOF_SIZE,
+            'data-extensions': ','.join(sorted(PROOF_EXTENSIONS)),
+        })
 
     @property
     def word_limits(self):

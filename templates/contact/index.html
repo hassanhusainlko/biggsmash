@@ -18,20 +18,54 @@
     <div>
       <p class="lead" style="margin-bottom:40px" data-slide="left">One powerful partnership for individuals, government &amp; public institutions, and businesses &amp; brands. Planning something big? Let’s build your story, amplify your message and create impact together.</p>
       <div class="det">
-        <div data-reveal="right" data-i="0"><span>Mobile</span><b>8787471137</b></div>
-        <div data-reveal="right" data-i="1"><span>Email</span><b>dhirajkumar@biggsmashoutreach.com</b></div>
-        <div data-reveal="right" data-i="2"><span>Email II</span><b>biggsmashoutreachopcpvt.ltd@gmail.com</b></div>
+        <div data-reveal="right" data-i="0"><span>Mobile</span><b><a href="tel:+918787471137">8787471137</a></b></div>
+        <div data-reveal="right" data-i="1"><span>Email</span><b><a href="mailto:dhirajkumar@biggsmashoutreach.com">dhirajkumar@biggsmashoutreach.com</a></b></div>
+        <div data-reveal="right" data-i="2"><span>Email II</span><b><a href="mailto:biggsmashoutreachopcpvt.ltd@gmail.com">biggsmashoutreachopcpvt.ltd@gmail.com</a></b></div>
         <div data-reveal="right" data-i="3"><span>Hours</span><b>Monday – Saturday · 09:00 AM – 07:00 PM IST</b></div>
       </div>
     </div>
-    <form data-demo data-slide="right">
+    {% if messages %}
+    <div class="nomdone pdone" id="enquiry" role="status">
+      <span class="nomdone-ic" aria-hidden="true">✓</span>
+      <h2>Message <em>received.</em></h2>
+      {% for message in messages %}<p class="lead">{{ message }}</p>{% endfor %}
+      <p class="nomdone-cta" style="justify-content:flex-start"><a class="btn ghost" href="{% url 'contact' %}">Send another message</a></p>
+    </div>
+    {% else %}
+    <form method="POST" action="{% url 'contact' %}#enquiry" class="cform" id="enquiry" data-slide="right">
+      {% csrf_token %}
       <h3>Start a project</h3>
-      <label>Your name<input placeholder="Full name"></label>
-      <label>Email or mobile<input placeholder="you@organisation.com"></label>
-      <label>I am a<span class="chips"><button type="button">Individual</button><button type="button">Business</button><button type="button">Government</button></span></label>
-      <label>What are you planning?<textarea rows="4" placeholder="Tell us about your campaign, event or brand…"></textarea></label>
+      {% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors.0 }}</p>{% endif %}
+
+      <label for="{{ form.name.id_for_label }}">{{ form.name.label }} *
+        {{ form.name }}
+        {% if form.name.errors %}<span class="ferr">{{ form.name.errors.0 }}</span>{% endif %}
+      </label>
+
+      <label for="{{ form.contact.id_for_label }}">{{ form.contact.label }} *
+        {{ form.contact }}
+        {% if form.contact.errors %}<span class="ferr">{{ form.contact.errors.0 }}</span>{% endif %}
+      </label>
+
+      <fieldset class="cfield">
+        <legend>I am a</legend>
+        <div class="chips">
+          {% for radio in form.visitor_type %}
+          <label class="chip" for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <label for="{{ form.message.id_for_label }}">{{ form.message.label }} *
+        {{ form.message }}
+        {% if form.message.errors %}<span class="ferr">{{ form.message.errors.0 }}</span>{% endif %}
+      </label>
+
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="{{ form.website.id_for_label }}">Leave this field empty</label>{{ form.website }}</div>
+
       <button class="btn" type="submit">Send message <span>→</span></button>
     </form>
+    {% endif %}
   </div>
 </section>
 
@@ -45,4 +79,37 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(() => {
+  const form = document.getElementById('enquiry');
+  if (!form || form.tagName !== 'FORM') return;
+  const contact = form.querySelector('[name=contact]'), message = form.querySelector('[name=message]');
+  const btn = form.querySelector('button[type=submit]');
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isPhone = (v) => { const d = v.replace(/[+\-\s]/g, ''); return /^\d{10,15}$/.test(d); };
+
+  // "Email or mobile": accept either a valid email or a 10–15 digit number
+  const checkContact = () => {
+    const v = contact.value.trim();
+    contact.setCustomValidity(!v || (v.includes('@') ? isEmail(v) : isPhone(v)) ? ''
+      : (v.includes('@') ? 'Enter a valid email address.' : 'Enter a valid email address or a 10–15 digit mobile number.'));
+  };
+  const checkMessage = () => {
+    const n = message.value.trim().length;
+    message.setCustomValidity(n && n < 10 ? 'Please tell us a little more (at least 10 characters).' : '');
+  };
+  contact.addEventListener('input', checkContact);
+  message.addEventListener('input', checkMessage);
+
+  form.addEventListener('submit', (e) => {
+    checkContact(); checkMessage();
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    btn.disabled = true;               // stop double submissions
+    btn.style.opacity = '.6';
+  });
+})();
+</script>
 {% endblock %}

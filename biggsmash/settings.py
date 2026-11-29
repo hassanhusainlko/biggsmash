@@ -86,6 +86,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors.asset_version",
             ],
         },
     },
@@ -141,7 +142,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+# settings.py
+
+TIME_ZONE = "Asia/Kolkata"  # Replace with your desired IANA timezone string
+
 
 USE_I18N = True
 

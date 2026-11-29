@@ -37,6 +37,46 @@
   <div class="hero2-foot"><span>Patna · Agartala · Gurugram</span></div>
 </section>
 
+<!-- 01a THE BIHAR LAUREATE — promo band -->
+<section class="lpromo" aria-labelledby="lpromoTitle">
+  <div class="lpromo-photo" role="img" aria-label="Patna, host city of The Bihar Laureate" style="background-image:url({% static 'assets/img/patna.jpg' %})"></div>
+  <div class="wrap lpromo-in">
+    <div class="lpromo-copy">
+      <div class="lpromo-top" data-reveal="up">
+        <span class="lpromo-new">New</span>
+        <span class="lpromo-count" id="lpromoCount" data-opens="2026-12-01T00:00:00+05:30">Nominations open Dec 1, 2026</span>
+      </div>
+      <p class="lpromo-eyebrow" data-reveal="up" data-i="1">An initiative by Biggsmash Outreach · Inaugural Edition</p>
+      <h2 id="lpromoTitle" data-reveal="up" data-i="2">The Bihar <em>Laureate</em></h2>
+      <p class="lpromo-tag" data-reveal="up" data-i="3">From Grassroots Grit to Global Stages — honouring self-made champions and iconic figures from all 38 districts of Bihar, on one dignified stage of earned respect.</p>
+      <div class="lpromo-cta" data-reveal="up" data-i="4">
+        <a class="btn" href="{% url 'bihar_laureate' %}"><img class="lbadge" src="{% static 'assets/img/bihar-laureate-logo-sm.png' %}" alt="" width="137" height="112" decoding="async">Explore The Bihar Laureate <span>→</span></a>
+        <a class="btn ghost" href="{% url 'laureate_nominate' %}">Submit a Nomination</a>
+      </div>
+    </div>
+    <ul class="lpromo-stats" aria-label="At a glance">
+      <li data-reveal="up" data-i="2"><b>38</b><span>Districts of Bihar</span></li>
+      <li data-reveal="up" data-i="3"><b>₹0</b><span>Fee to nominate or be honoured</span></li>
+      <li data-reveal="up" data-i="4"><b>6</b><span>Areas of recognition</span></li>
+      <li data-reveal="up" data-i="5"><b>Mar ’27</b><span>Conferral Gala · Patna</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+(() => {
+  const el = document.getElementById('lpromoCount'); if (!el) return;
+  const opens = new Date(el.dataset.opens).getTime();
+  const tick = () => {
+    const ms = opens - Date.now();
+    if (ms <= 0) { el.textContent = 'Nominations now open'; el.classList.add('live'); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    el.textContent = `Nominations open in ${d ? d + 'd ' : ''}${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+    setTimeout(tick, 30000);
+  };
+  tick();
+})();
+</script>
+
 <!-- 01b ORBIT — the 360° system, revolving with scroll -->
 <section class="pad orbit-sec" id="orbit">
   <div class="wrap grid2">

@@ -1,8 +1,9 @@
+{% load static %}
 <footer class="lfoot">
   <div class="lfoot-in">
     <p class="lfoot-tag">Grit to <em>Global Stages</em></p>
     <div class="lfoot-cols">
-      <div><h4>The Bihar Laureate</h4><p>An Initiative by <b>Biggsmash Outreach Pvt. Ltd.</b></p><p>Conceptualised and Curated by: <b>Prasun Kumar</b></p></div>
+      <div><h4 class="lfoot-logo-h"><a class="lfoot-logo" href="{% url 'bihar_laureate' %}"><img src="{% static 'assets/img/bihar-laureate-logo-md.png' %}" alt="The Bihar Laureate" width="366" height="300" loading="lazy" decoding="async"></a></h4><p>An Initiative by <b>Biggsmash Outreach Pvt. Ltd.</b></p><p>Conceptualised and Curated by: <b>Prasun Kumar</b></p></div>
       <div><h4>Venue</h4><p>Patna (The Ancient Land of Pataliputra), Bihar</p></div>
       <div><h4>Inaugural Edition</h4><p>March 2027</p></div>
       <div><h4>Take part</h4><a href="{% url 'laureate_nominate' %}">Submit a Nomination →</a><a href="{% url 'laureate_partner' %}">Partner with us</a><a href="{% url 'bihar_laureate' %}#faq">FAQ</a><a href="{% url 'home' %}">Biggsmash Outreach</a></div>

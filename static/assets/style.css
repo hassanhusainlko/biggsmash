@@ -791,3 +791,91 @@ form.pform{grid-template-columns:1fr 1fr;gap:22px 18px;align-content:start}
 body.lpop-open{overflow:hidden}
 @media(max-width:520px){.lpop-media{height:140px}.lpop-cta .btn{width:100%;justify-content:center}.lpop-body{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){.lpop[open],.lpop[open]::backdrop{animation:none}}
+
+/* ---------- Contact form (working enquiry form) ---------- */
+.cform .cfield{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
+.cform .cfield legend{padding:0;margin-bottom:8px;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chips .chip{position:relative;display:inline-flex;text-transform:none;letter-spacing:0;font:inherit;color:inherit}
+.chips .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.chips .chip span{display:inline-flex;align-items:center;min-height:44px;font:500 15px var(--sans);padding:10px 20px;border-radius:999px;border:1.25px solid var(--line);background:transparent;color:var(--ink);transition:all .18s var(--out)}
+.chips .chip:hover span{border-color:var(--ink)}
+.chips .chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips .chip input:checked+span::before{content:"✓\00a0";color:var(--signal)}
+.chips .chip input:focus-visible+span{outline:2px solid var(--signal);outline-offset:3px}
+.chips .chip:active span{transform:scale(.96)}
+.cform .ferr{color:var(--signal);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+.cform input,.cform textarea{width:100%;min-width:0}
+.cform .btn{justify-self:start}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.det b a{color:inherit;border-bottom:1px solid var(--line);transition:border-color .2s,color .2s}
+.det b a:hover{color:var(--signal);border-color:var(--signal)}
+.nomform [aria-invalid=true]:not([type=radio]):not([type=checkbox]){border-color:var(--signal);box-shadow:0 0 0 3px rgba(116,2,48,.12)}
+.nomform .mode:has(input[aria-invalid=true]),.nomform .declare:has(input[aria-invalid=true]){border-color:var(--signal)}
+
+/* ---------- Home: The Bihar Laureate promo band ---------- */
+.lpromo{position:relative;overflow:hidden;color:#fff;padding-block:clamp(64px,8vw,110px);
+  background:radial-gradient(120% 140% at 0% 0%,#3d0119 0%,transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(255,204,0,.14) 0%,transparent 60%),linear-gradient(135deg,#1a0009 0%,#740230 100%);
+  border-top:3px solid var(--gold)}
+.lpromo-photo{position:absolute;inset:0 0 0 42%;background-size:cover;background-position:center 45%;opacity:.38;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%)}
+.lpromo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,204,0,.08) 45%,transparent 60%);background-size:250% 100%;animation:lpromoShine 7s linear infinite}
+@keyframes lpromoShine{from{background-position:150% 0}to{background-position:-100% 0}}
+.lpromo-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(36px,5vw,80px);align-items:center}
+.lpromo-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lpromo-new{padding:6px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lpromo-count{position:relative;display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.lpromo-count::before{content:"";position:absolute;left:13px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(255,204,0,.7);animation:lpromoPulse 1.8s infinite}
+.lpromo-count.live::before{background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7)}
+@keyframes lpromoPulse{70%{box-shadow:0 0 0 9px rgba(255,204,0,0)}100%{box-shadow:0 0 0 0 rgba(255,204,0,0)}}
+.lpromo-eyebrow{margin-top:26px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.lpromo h2{margin-top:12px;font-size:clamp(52px,8.4vw,132px);line-height:.9;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.lpromo h2 em{color:var(--gold)}
+.lpromo-tag{margin-top:22px;max-width:40em;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:rgba(255,255,255,.88)}
+.lpromo-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.lpromo .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.lpromo .btn:hover{background:#fff;border-color:#fff;box-shadow:0 12px 30px -10px rgba(255,204,0,.6)}
+.lpromo .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.lpromo .btn.ghost:hover{background:#fff;color:var(--ink);box-shadow:none}
+.lpromo-stats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lpromo-stats li{padding:24px 22px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s var(--out),background .35s,border-color .35s}
+.lpromo-stats li:hover{transform:translateY(-4px);background:rgba(255,204,0,.12);border-color:rgba(255,204,0,.5)}
+.lpromo-stats b{display:block;font:400 clamp(40px,4.4vw,62px)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
+.lpromo-stats span{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82)}
+@media(max-width:960px){.lpromo-in{grid-template-columns:1fr}.lpromo-photo{inset:0;opacity:.22;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%);mask-image:linear-gradient(180deg,transparent 0%,#000 70%)}}
+@media(max-width:600px){.lpromo-cta .btn{width:100%;justify-content:center}.lpromo-stats{gap:10px}.lpromo-stats li{padding:18px 16px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.lpromo::after,.lpromo-count::before{animation:none}}
+/* popup: three buttons */
+.lpop-cta .btn.ghost+.btn.ghost{border-color:var(--line)}
+.lpop-cta .btn{justify-content:center}
+.lpop-cta .btn:first-child{flex-basis:100%}
+.lpop-cta .btn.ghost{flex:1 1 180px}
+.lpromo-stats li{background:rgba(20,0,8,.38)}
+.lpromo-stats li:hover{background:rgba(255,204,0,.14)}
+
+/* ---------- The Bihar Laureate logo badge on buttons ---------- */
+.lbadge{flex:none;box-sizing:content-box;width:28px;height:28px;padding:3px;margin-block:-8px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(116,2,48,.14),0 2px 8px rgba(0,0,0,.18);transition:transform .35s var(--out)}
+.btn:has(.lbadge){padding-left:10px}
+.btn:hover .lbadge{transform:rotate(-8deg) scale(1.06)}
+.btn.sm .lbadge{width:24px;height:24px;padding:2px;margin-block:-6px}
+.btn.sm:has(.lbadge){padding-left:6px;gap:8px}
+.mobile-nav nav a:has(.lbadge){display:flex;align-items:center;gap:12px}
+.mobile-nav nav a .lbadge{width:30px;height:30px;margin:0}
+@media(prefers-reduced-motion:reduce){.btn:hover .lbadge{transform:none}}
+
+/* The Bihar Laureate footer — logo in place of the column heading */
+footer.lfoot h4.lfoot-logo-h{margin-bottom:18px;line-height:0}
+footer.lfoot .lfoot-logo{display:inline-block;margin:0;background:#fff;padding:8px 12px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,204,0,.35);transition:transform .35s var(--out),box-shadow .35s}
+footer.lfoot .lfoot-logo:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--gold),0 14px 30px -14px rgba(255,204,0,.5)}
+.lfoot-logo img{display:block;height:72px;width:auto}
+
+/* ---------- The Bihar Laureate page: animated logo intro ---------- */
+#lintro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#fff;transition:opacity .6s var(--out),visibility .6s}
+#lintro video{display:block;width:min(92vw,1100px);max-height:86svh;object-fit:contain;background:#fff}
+#lintro.out{opacity:0;visibility:hidden;pointer-events:none}
+html.lintro-on,html.lintro-on body{overflow:hidden}
+#lintro video{clip-path:inset(0 0 2px 0)}  /* the video file's last pixel row is black — hide it */
+#lintro video{  /* fade the video's slightly off-white edges into the page */
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
+  mask-composite:intersect}

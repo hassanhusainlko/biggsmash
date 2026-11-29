@@ -100,9 +100,9 @@
       <fieldset class="step" data-step="4">
         <legend tabindex="-1"><small>Part E</small>Nominator Details <span class="tp-note">(If Third-Party)</span></legend>
         <div class="nominator" id="nominatorBox">
-          {% include 'laureate/_field.html' with field=form.nominator_name %}
-          {% include 'laureate/_field.html' with field=form.nominator_relationship %}
-          {% include 'laureate/_field.html' with field=form.nominator_phone %}
+          {% include 'laureate/_field.html' with field=form.nominator_name req=True %}
+          {% include 'laureate/_field.html' with field=form.nominator_relationship req=True %}
+          {% include 'laureate/_field.html' with field=form.nominator_phone req=True %}
           {% include 'laureate/_field.html' with field=form.nominator_email optional=True %}
         </div>
         <p class="selfnote" id="selfNote" hidden>You chose <b>Self-Nomination</b>, so no nominator details are needed. Please review and confirm the declaration below.</p>
@@ -140,13 +140,110 @@
         submit = form.querySelector('[data-submit]'), count = form.querySelector('.stepcount');
   let cur = 0;
 
-  const fields = (i) => [...steps[i].querySelectorAll('input,select,textarea')].filter((el) => !el.disabled && el.type !== 'hidden');
-  const stepValid = (i, report = true) => {
-    for (const el of fields(i)) {
-      if (!el.checkValidity()) { if (report) { show(i, false); el.reportValidity(); } return false; }
-    }
-    return true;
+  /* ---------- Validation rules: the same rules (and messages) as laureate/forms.py ---------- */
+  const MSG = {
+    required: 'This field is required.',
+    choice: 'Please choose an option.',
+    phone: 'Enter a valid phone number (10 to 15 digits).',
+    email: 'Enter a valid email address.',
+    url: 'Enter a valid URL.',
+    age: 'Enter an age between 1 and 120.',
+    words: (n) => `Please keep this to ${n} words or fewer.`,
+    fileType: 'Upload a PDF, JPG or PNG file.',
+    fileSize: 'File must be 10 MB or smaller.',
+    declaration: 'Please confirm the declaration to submit your nomination.',
+    thirdParty: 'This field is required for third-party nominations.',
   };
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isPhone = (v) => /^\d{10,15}$/.test(v.replace(/[+\-\s]/g, ''));
+  const wordCount = (v) => (v.trim() ? v.trim().split(/\s+/).length : 0);
+  const withScheme = (v) => (/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `https://${v}`);
+  const isUrl = (v) => {
+    try { const u = new URL(withScheme(v)); return /^https?:$/.test(u.protocol) && u.hostname.includes('.'); }
+    catch (e) { return false; }
+  };
+
+  function errorFor(el) {
+    if (el.disabled) return '';
+    if (el.type === 'radio') {
+      const group = form.querySelectorAll(`input[name="${el.name}"]`);
+      return el.required && ![...group].some((r) => r.checked) ? MSG.choice : '';
+    }
+    if (el.type === 'checkbox') return el.required && !el.checked ? MSG.declaration : '';
+    if (el.type === 'file') {
+      const f = el.files[0];
+      if (!f) return '';
+      const ext = (f.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
+      if (!el.dataset.extensions.split(',').includes(ext)) return MSG.fileType;
+      return f.size > +el.dataset.maxBytes ? MSG.fileSize : '';
+    }
+    const v = el.value.trim();
+    if (!v) return el.required ? (el.dataset.thirdPartyRequired ? MSG.thirdParty : MSG.required) : '';
+    if (el.dataset.phone) return isPhone(v) ? '' : MSG.phone;
+    if (el.type === 'email') return isEmail(v) ? '' : MSG.email;
+    if (el.type === 'url') return isUrl(v) ? '' : MSG.url;
+    if (el.type === 'number') {
+      const n = Number(v);
+      return Number.isInteger(n) && n >= +el.min && n <= +el.max ? '' : MSG.age;
+    }
+    if (el.dataset.maxWords) return wordCount(v) > +el.dataset.maxWords ? MSG.words(el.dataset.maxWords) : '';
+    return '';
+  }
+
+  /* ---------- Inline error messages (one per field box) ---------- */
+  const slotFor = (el) => (el.name === 'declaration' ? el.closest('fieldset') : el.closest('.fld'));
+  function paint(el, msg) {
+    el.setCustomValidity(msg);
+    const targets = el.type === 'radio' ? form.querySelectorAll(`input[name="${el.name}"]`) : [el];
+    targets.forEach((t) => (msg ? t.setAttribute('aria-invalid', 'true') : t.removeAttribute('aria-invalid')));
+  }
+  function render(slot, fieldsInSlot) {
+    if (!slot) return;
+    const first = fieldsInSlot.map(errorFor).find(Boolean) || '';
+    slot.querySelectorAll(':scope > .ferr, :scope > label > .ferr, :scope > .ferr.wide').forEach((s) => s.remove());
+    if (!first) return;
+    const span = document.createElement('span');
+    span.className = 'ferr' + (fieldsInSlot[0].name === 'declaration' ? ' wide' : '');
+    span.setAttribute('role', 'alert');
+    span.textContent = first;
+    slot.appendChild(span);
+  }
+  const inputs = (root) => [...root.querySelectorAll('input,select,textarea')].filter((el) => el.type !== 'hidden' && el.name);
+  function validate(els) {
+    const slots = new Map();
+    els.forEach((el) => {
+      paint(el, errorFor(el));
+      const slot = slotFor(el);
+      if (!slots.has(slot)) slots.set(slot, el.name === 'declaration' ? [el] : inputs(slot || el.parentElement));
+    });
+    slots.forEach((list, slot) => render(slot, list));
+    return els.filter((el) => !el.disabled).find((el) => errorFor(el));
+  }
+  const touched = new WeakSet();
+
+  const stepValid = (i, report = true) => {
+    const els = inputs(steps[i]);
+    els.forEach((el) => touched.add(el));
+    const bad = validate(els);
+    if (bad && report) {
+      show(i, false);
+      bad.focus({ preventScroll: true });
+      bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return !bad;
+  };
+
+  // Re-check a field as the user fixes it (after it has been flagged once), and check on leaving a filled field.
+  const recheck = (e) => {
+    const el = e.target; if (!el.name) return;
+    if (el.type === 'url' && e.type === 'change' && el.value.trim()) el.value = withScheme(el.value.trim());
+    if (e.type !== 'input' || touched.has(el)) {
+      if (e.type === 'change' || el.value.trim()) touched.add(el);
+      validate(el.type === 'radio' ? [...form.querySelectorAll(`input[name="${el.name}"]`)] : [el]);
+    }
+  };
+  form.addEventListener('input', recheck);
+  form.addEventListener('change', recheck);
 
   function show(i, scroll = true) {
     cur = i;
@@ -175,30 +272,24 @@
     show(j);
   }));
   form.addEventListener('submit', (e) => {
+    form.querySelectorAll('input[type=url]').forEach((el) => { if (el.value.trim()) el.value = withScheme(el.value.trim()); });
     for (let k = 0; k < steps.length; k++) if (!stepValid(k)) { e.preventDefault(); return; }
-    submit.disabled = true;
+    submit.disabled = true;   // stop double submissions
   });
 
-  // Word counters (Part C)
+  /* ---------- Live word counters (Part C) ---------- */
   form.querySelectorAll('textarea[data-max-words]').forEach((ta) => {
     const max = +ta.dataset.maxWords, out = ta.parentElement.querySelector('.wc');
     const sync = () => {
-      const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      const n = wordCount(ta.value);
       out.querySelector('b').textContent = n;
       out.classList.toggle('over', n > max);
-      ta.setCustomValidity(n > max ? `Please keep this to ${max} words or fewer.` : '');
+      if (n > max) { touched.add(ta); validate([ta]); }
     };
     ta.addEventListener('input', sync); sync();
   });
 
-  // Proof upload size check
-  const proof = form.querySelector('input[type=file]');
-  if (proof) proof.addEventListener('change', () => {
-    const f = proof.files[0];
-    proof.setCustomValidity(f && f.size > 10 * 1024 * 1024 ? 'File must be 10 MB or smaller.' : '');
-  });
-
-  // Third-party vs self-nomination (Part E)
+  /* ---------- Third-party vs self-nomination (Part E) ---------- */
   const box = document.getElementById('nominatorBox'), selfNote = document.getElementById('selfNote'),
         tpNote = form.querySelector('.tp-note');
   const syncMode = () => {
@@ -209,6 +300,7 @@
       el.disabled = isSelf;
       if (el.dataset.thirdPartyRequired) el.required = !isSelf;
     });
+    if (isSelf) validate(inputs(box));   // clear any nominator errors
   };
   form.querySelectorAll('input[name=submission_mode]').forEach((r) => r.addEventListener('change', syncMode));
   syncMode();

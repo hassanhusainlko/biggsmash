@@ -117,3 +117,21 @@ class PartnerInquiryTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(PartnerInquiry.objects.exists())
         self.assertContains(response, 'Enter a valid phone number')
+
+
+class LaureateIntroTests(TestCase):
+    url = reverse('bihar_laureate')
+
+    def test_first_visit_plays_animated_logo_and_sets_one_day_cookie(self):
+        response = self.client.get(self.url)
+        self.assertContains(response, 'id="lintro"')
+        self.assertContains(response, 'The%20Bihar%20Laureate_Logo.mp4')
+        cookie = response.cookies['laureate_intro_seen']
+        self.assertEqual(cookie['max-age'], 60 * 60 * 24)
+
+    def test_returning_visit_within_a_day_skips_it(self):
+        self.client.get(self.url)
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'id="lintro"')
+        self.assertNotContains(response, 'Laureate_Logo.mp4')
+        self.assertNotIn('laureate_intro_seen', response.cookies)

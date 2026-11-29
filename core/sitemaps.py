@@ -10,6 +10,9 @@ STATIC_PAGES = [
     ("blog_list", 0.8, "daily"),
     ("career", 0.6, "weekly"),
     ("contact", 0.6, "monthly"),
+    # The Bihar Laureate
+    ("bihar_laureate", 0.9, "weekly"),
+    ("laureate_nominate", 0.8, "weekly"),
 ]
 
 

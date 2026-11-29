@@ -11,7 +11,7 @@
 <link rel="icon" href="{% static 'assets/favicon.svg' %}" type="image/svg+xml">
 <meta name="theme-color" content="#740230">
 <meta name="google-site-verification" content="eL_YVvE9NPZVol8LV_iD4bg1BGWrXau5GWwGimI6GTk" />
-<link rel="stylesheet" href="{% static 'assets/style.css' %}">
+<link rel="stylesheet" href="{% static 'assets/style.css' %}?v={{ asset_version }}">
 {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -28,7 +28,7 @@
     <a href="{% url 'blog_list' %}" class="{% if u == 'blog_list' or u == 'blog_detail' %}on{% endif %}">Blog</a>
   </nav>
   <div class="nav-actions">
-    <a class="btn sm laureate{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %} on{% endif %}" href="{% url 'bihar_laureate' %}">The Bihar Laureate</a>
+    <a class="btn sm laureate{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %} on{% endif %}" href="{% url 'bihar_laureate' %}"><img class="lbadge" src="{% static 'assets/img/bihar-laureate-logo-sm.png' %}" alt="" width="137" height="112" decoding="async">The Bihar Laureate</a>
     <a class="btn sm" href="{% url 'contact' %}">Start a project <span>→</span></a>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -47,7 +47,7 @@
       <a href="{% url 'events' %}" class="{% if u == 'events' %}on{% endif %}">Events</a>
       <a href="{% url 'career' %}" class="{% if u == 'career' or u == 'career_apply' or u == 'career_apply_job' %}on{% endif %}">Careers</a>
       <a href="{% url 'blog_list' %}" class="{% if u == 'blog_list' or u == 'blog_detail' %}on{% endif %}">Blog</a>
-      <a href="{% url 'bihar_laureate' %}" class="{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %}on{% endif %}">The Bihar Laureate</a>
+      <a href="{% url 'bihar_laureate' %}" class="{% if u == 'bihar_laureate' or u == 'laureate_nominate' or u == 'laureate_partner' %}on{% endif %}"><img class="lbadge" src="{% static 'assets/img/bihar-laureate-logo-sm.png' %}" alt="" width="137" height="112" decoding="async">The Bihar Laureate</a>
     </nav>
     <a class="btn" href="{% url 'contact' %}">Start a project <span>→</span></a>
   </div>
@@ -73,7 +73,7 @@
 </footer>
 {% endblock %}
 
-<script src="{% static 'assets/main.js' %}"></script>
+<script src="{% static 'assets/main.js' %}?v={{ asset_version }}"></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>

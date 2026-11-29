@@ -11,8 +11,9 @@
     <p class="lpop-tag">From Grassroots Grit to <em>Global Stages</em></p>
     <p id="lpopText" class="lpop-text">Honouring self-made grassroots champions and iconic figures from all 38 districts of Bihar. Zero fee to nominate or be honored.</p>
     <div class="lpop-cta">
-      <a class="btn" href="{% url 'bihar_laureate' %}">Explore The Bihar Laureate <span>→</span></a>
+      <a class="btn" href="{% url 'bihar_laureate' %}"><img class="lbadge" src="{% static 'assets/img/bihar-laureate-logo-sm.png' %}" alt="" width="137" height="112" decoding="async">Explore The Bihar Laureate <span>→</span></a>
       <a class="btn ghost" href="{% url 'laureate_nominate' %}">Submit a Nomination</a>
+      <a class="btn ghost" href="{% url 'laureate_partner' %}">Partner with us</a>
     </div>
     <form method="dialog"><button class="lpop-later" value="later">Maybe later</button></form>
   </div>

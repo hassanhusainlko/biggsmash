@@ -11,7 +11,7 @@ class HomeIntroTests(TestCase):
         self.assertContains(response, 'Biggsmash_LOGO.mp4')
         cookie = response.cookies[INTRO_COOKIE]
         self.assertEqual(cookie.value, '1')
-        self.assertEqual(cookie['max-age'], 60 * 60 * 24 * 365)
+        self.assertEqual(cookie['max-age'], 60 * 60 * 24)  # one day
 
     def test_returning_visit_skips_intro(self):
         self.client.get(reverse('home'))  # first visit sets the cookie

@@ -4,6 +4,43 @@
 {% block title %}The Bihar Laureate — From Grassroots Grit to Global Stages{% endblock %}
 {% block description %}The Bihar Laureate — inaugural edition, March 2027, Patna. Celebrating self-made grassroots champions and iconic figures from across the 38 districts of Bihar.{% endblock %}
 {% block body_class %}dark-hero{% endblock %}
+
+{% block intro %}{% if show_intro %}
+<div id="lintro" aria-label="The Bihar Laureate">
+  <video src="{% static 'assets/The Bihar Laureate_Logo.mp4' %}" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <button type="button" class="intro-skip">Skip intro</button>
+</div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.getElementById('lintro').remove(); }
+else { document.documentElement.classList.add('lintro-on'); }
+</script>
+<script>
+(() => {
+  const box = document.getElementById('lintro'); if (!box) return;
+  const vid = box.querySelector('video'), skip = box.querySelector('.intro-skip'), html = document.documentElement;
+  let done = false, startGuard = 0, maxGuard = 0;
+  scrollTo(0, 0);
+  const finish = () => {
+    if (done) return; done = true;
+    clearTimeout(startGuard); clearTimeout(maxGuard);
+    vid.pause();
+    box.classList.add('out');
+    html.classList.remove('lintro-on');
+    // play the hero entrance now that the page is visible
+    requestAnimationFrame(() => setTimeout(() => {
+      document.querySelectorAll('.hero2 [data-reveal], .hero2 .mask').forEach((el) => el.classList.add('in'));
+    }, 120));
+    setTimeout(() => box.remove(), 700);
+  };
+  startGuard = setTimeout(finish, 5000);                      // video could not start (slow network) → skip
+  vid.addEventListener('playing', () => { clearTimeout(startGuard); maxGuard = setTimeout(finish, (vid.duration || 16) * 1000 + 1500); }, { once: true });
+  vid.addEventListener('ended', () => setTimeout(finish, 250));
+  vid.addEventListener('error', finish);
+  skip.addEventListener('click', finish);
+  const go = vid.play(); if (go) go.catch(finish);
+})();
+</script>
+{% endif %}{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there any fee to nominate someone or receive the award?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Bihar Laureate is strictly merit-based. There are zero nomination fees, processing charges, or table-booking requirements for nominees or awardees."}}, {"@type": "Question", "name": "Can someone living outside Bihar be nominated?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, provided they hail from Bihar and their journey reflects grassroots grit, perseverance, and impact that brings pride to the state."}}, {"@type": "Question", "name": "What happens if a grassroots achiever does not have internet access to apply?", "acceptedAnswer": {"@type": "Answer", "text": "Our 38-District Ground Sourcing Team actively scouts and documents stories on the ground across every district, and any citizen, journalist, or neighbor can submit a nomination on their behalf."}}, {"@type": "Question", "name": "Who makes the final decision on the awardees?", "acceptedAnswer": {"@type": "Answer", "text": "After thorough ground verification by the curatorial team, the final cohort is selected exclusively by our independent 3-Member Esteemed Jury (comprising a Journalist, a National Padma Awardee, and a Social Worker/Grassroots Leader)."}}]}</script>
 {% endblock %}
@@ -21,7 +58,7 @@
       <h1 class="uc hl"><span class="mask"><span>The Bihar</span></span><span class="mask"><span style="--i:1">Laureate<b>.</b></span></span></h1>
       <p class="laureate-tag" data-reveal="up" data-i="2">From Grassroots Grit to <em>Global Stages</em></p>
       <p class="hero2-sub" data-reveal="up" data-i="3">Across the 38 districts of Bihar, ordinary individuals are achieving what once seemed impossible—forging excellence out of adversity, lifting communities, and carrying the spirit of this historic land onto national and global pedestals. The Bihar Laureate brings their untold stories into the light, uniting self-made grassroots champions and iconic figures on one dignified stage of earned respect.</p>
-      <div class="cta" data-reveal="up" data-i="4"><a class="btn" href="{% url 'laureate_nominate' %}">Submit a Nomination <span>→</span></a></div>
+      <div class="cta" data-reveal="up" data-i="4"><a class="btn" href="{% url 'laureate_nominate' %}">Submit a Nomination <span>→</span></a><a class="btn ghost" href="{% url 'laureate_partner' %}">Partner with us <span>→</span></a></div>
     </div>
   </div>
   <div class="hero2-foot"><span>38 districts · One stage</span><span>March 2027 · Patna</span></div>

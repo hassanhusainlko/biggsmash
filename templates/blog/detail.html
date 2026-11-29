@@ -1,14 +1,14 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ post.title }} â€” Biggsmash Outreach{% endblock %}
+{% block title %}{{ post.title }} — Biggsmash Outreach{% endblock %}
 {% block description %}{{ post.excerpt }}{% endblock %}
 
 {% block content %}
 <section class="pagehero" style="min-height:64svh">
   <div class="blob f" data-parallax="-0.4" style="width:380px;height:380px;right:10%;top:22%"></div>
   <div class="wrap">
-    <div class="eyebrow" data-reveal="up">{{ post.publish_date|date:"M d, Y" }} Â· {{ post.author }}</div>
+    <div class="eyebrow" data-reveal="up">{{ post.publish_date|date:"M d, Y" }} · {{ post.author }}</div>
     <h1 style="margin-top:26px;font-size:clamp(38px,7.4vw,112px)"><span class="mask"><span>{{ post.title }}</span></span></h1>
     <p class="lead" data-reveal="up" data-i="3">{{ post.excerpt }}</p>
   </div>
@@ -17,15 +17,15 @@
 <section class="pad" style="padding-top:0">
   <article class="wrap prose">
     {{ post.content|linebreaks }}
-    <p data-reveal="up"><a class="btn ghost" href="{% url 'blog_list' %}">â† Back to the blog</a></p>
+    <p data-reveal="up"><a class="btn ghost" href="{% url 'blog_list' %}">← Back to the blog</a></p>
   </article>
 </section>
 
 <section class="band pad">
   <span class="ghost" data-parallax="-0.5" style="translate:0 -50%">biggsmash</span>
   <div class="wrap in-wrap">
-    <div><div class="eyebrow" data-reveal="up">Ready to make your next move count?</div><h2 style="margin-top:18px" data-reveal="right">Letâ€™s build your story, amplify your message.</h2></div>
-    <a class="btn" href="{% url 'contact' %}" data-reveal="zoom">Connect today <span>â†’</span></a>
+    <div><div class="eyebrow" data-reveal="up">Ready to make your next move count?</div><h2 style="margin-top:18px" data-reveal="right">Let’s build your story, amplify your message.</h2></div>
+    <a class="btn" href="{% url 'contact' %}" data-reveal="zoom">Connect today <span>→</span></a>
   </div>
 </section>
 {% endblock %}
