@@ -31,17 +31,23 @@ class ContactFormTests(TestCase):
         self.assertContains(response, 'Message <em>received.</em>', html=False)
 
     def test_mobile_enquiry_without_visitor_type(self):
-        data = {**self.VALID, 'contact': '+91 87874 71137', 'visitor_type': ''}
+        data = {**self.VALID, 'contact': '87874 71137', 'visitor_type': ''}
         self.assertEqual(self.client.post(self.url, data).status_code, 302)
         enquiry = ContactEnquiry.objects.get()
-        self.assertEqual((enquiry.email, enquiry.phone, enquiry.visitor_type), ('', '+91 87874 71137', ''))
+        self.assertEqual((enquiry.email, enquiry.phone, enquiry.visitor_type), ('', '8787471137', ''))
+
+    def test_mobile_must_be_10_digits_starting_6_to_9(self):
+        for bad in ('98765432101', '987654321', '5876543210', '0876543210', '+91 87874 71137'):
+            response = self.client.post(self.url, {**self.VALID, 'contact': bad})
+            self.assertContains(response, 'a 10-digit mobile number starting with 6, 7, 8 or 9', msg_prefix=bad)
+        self.assertFalse(ContactEnquiry.objects.exists())
 
     def test_invalid_input_shows_errors_and_saves_nothing(self):
         response = self.client.post(self.url, {'name': '', 'contact': 'not-a-contact', 'message': 'hi'})
         self.assertEqual(response.status_code, 200)
         self.assertFalse(ContactEnquiry.objects.exists())
         self.assertContains(response, 'This field is required.')
-        self.assertContains(response, 'valid email address or a 10–15 digit mobile number')
+        self.assertContains(response, 'Enter a valid email address, or a 10-digit mobile number starting with 6, 7, 8 or 9.')
         self.assertContains(response, 'at least 10 characters')
 
     def test_bad_email_rejected(self):

@@ -2,6 +2,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 
+from core.validators import MOBILE_RULE, clean_mobile
+
 from .models import ContactEnquiry
 
 
@@ -48,10 +50,11 @@ class ContactForm(forms.ModelForm):
                 raise ValidationError('Enter a valid email address.')
             self.cleaned_data['_email'], self.cleaned_data['_phone'] = value.lower(), ''
             return value
-        digits = value.replace('+', '').replace('-', '').replace(' ', '')
-        if not digits.isdigit() or not (10 <= len(digits) <= 15):
-            raise ValidationError('Enter a valid email address or a 10–15 digit mobile number.')
-        self.cleaned_data['_email'], self.cleaned_data['_phone'] = '', value
+        try:
+            mobile = clean_mobile(value)
+        except ValidationError:
+            raise ValidationError(f'Enter a valid email address, or a {MOBILE_RULE}.')
+        self.cleaned_data['_email'], self.cleaned_data['_phone'] = '', mobile
         return value
 
     def clean_message(self):

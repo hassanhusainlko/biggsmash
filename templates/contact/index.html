@@ -89,13 +89,13 @@
   const contact = form.querySelector('[name=contact]'), message = form.querySelector('[name=message]');
   const btn = form.querySelector('button[type=submit]');
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  const isPhone = (v) => { const d = v.replace(/[+\-\s]/g, ''); return /^\d{10,15}$/.test(d); };
+  const isPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, ''));   // 10 digits, starts with 6–9
 
-  // "Email or mobile": accept either a valid email or a 10–15 digit number
+  // "Email or mobile": accept either a valid email or a 10-digit mobile number starting with 6–9
   const checkContact = () => {
     const v = contact.value.trim();
     contact.setCustomValidity(!v || (v.includes('@') ? isEmail(v) : isPhone(v)) ? ''
-      : (v.includes('@') ? 'Enter a valid email address.' : 'Enter a valid email address or a 10–15 digit mobile number.'));
+      : (v.includes('@') ? 'Enter a valid email address.' : 'Enter a valid email address, or a 10-digit mobile number starting with 6, 7, 8 or 9.'));
   };
   const checkMessage = () => {
     const n = message.value.trim().length;

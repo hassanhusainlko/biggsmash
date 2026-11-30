@@ -28,3 +28,17 @@ class AssetVersionTests(TestCase):
                 os.utime(css, ns=(1, 1))  # force a different mtime
                 second = asset_version(None)['asset_version']
         self.assertNotEqual(first, second)
+
+
+class MobileValidatorTests(TestCase):
+    def test_rule(self):
+        from django.core.exceptions import ValidationError
+        from core.validators import clean_mobile
+        for good, expected in [('9876543210', '9876543210'), ('6000000000', '6000000000'), ('98765 43210', '9876543210'), ('7-012-345-678', '7012345678')]:
+            self.assertEqual(clean_mobile(good), expected)
+        for bad in ('98765432101', '987654321', '5876543210', '0987654321', '+919876543210', '98765abcde', 'abc'):
+            with self.assertRaises(ValidationError, msg=bad):
+                clean_mobile(bad)
+        self.assertEqual(clean_mobile('', required=False), '')
+        with self.assertRaises(ValidationError):
+            clean_mobile('')

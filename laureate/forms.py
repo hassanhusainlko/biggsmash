@@ -2,6 +2,8 @@ import os
 
 from django import forms
 
+from core.validators import MOBILE_WIDGET_ATTRS, clean_mobile
+
 from .models import Nomination, PartnerInquiry
 
 WORD_LIMITS = {'hardship': 150, 'breakthrough': 200, 'inspiration': 100}
@@ -11,13 +13,7 @@ NOMINATOR_REQUIRED = ['nominator_name', 'nominator_relationship', 'nominator_pho
 
 
 def _clean_phone(value, required=True):
-    value = (value or '').strip()
-    if not value and not required:
-        return value
-    digits = value.replace('+', '').replace('-', '').replace(' ', '')
-    if not digits.isdigit() or not (10 <= len(digits) <= 15):
-        raise forms.ValidationError('Enter a valid phone number (10 to 15 digits).')
-    return value
+    return clean_mobile(value, required=required)
 
 
 class NominationForm(forms.ModelForm):
@@ -40,7 +36,7 @@ class NominationForm(forms.ModelForm):
             'nominee_name': forms.TextInput(attrs={'placeholder': 'As it should appear on the honour'}),
             'nominee_age': forms.NumberInput(attrs={'placeholder': 'Age'}),
             'nominee_location': forms.TextInput(attrs={'placeholder': 'e.g. Bodh Gaya, Gaya'}),
-            'nominee_phone': forms.TextInput(attrs={'placeholder': '10-digit mobile number', 'inputmode': 'tel'}),
+            'nominee_phone': forms.TextInput(attrs={'placeholder': '10-digit mobile number', **MOBILE_WIDGET_ATTRS}),
             'nominee_alt_contact': forms.TextInput(attrs={'placeholder': 'Another phone or a family contact (optional)'}),
             'nominee_email': forms.EmailInput(attrs={'placeholder': 'name@example.com (optional)'}),
             'hardship': forms.Textarea(attrs={'rows': 5}),
@@ -49,10 +45,10 @@ class NominationForm(forms.ModelForm):
             'proof_file': forms.ClearableFileInput(attrs={'accept': '.pdf,.jpg,.jpeg,.png'}),
             'reference_name': forms.TextInput(attrs={'placeholder': 'Full name'}),
             'reference_designation': forms.TextInput(attrs={'placeholder': 'e.g. Journalist, Headmaster, Mukhiya'}),
-            'reference_phone': forms.TextInput(attrs={'placeholder': 'Phone number', 'inputmode': 'tel'}),
+            'reference_phone': forms.TextInput(attrs={'placeholder': '10-digit mobile number', **MOBILE_WIDGET_ATTRS}),
             'nominator_name': forms.TextInput(attrs={'placeholder': 'Your full name'}),
             'nominator_relationship': forms.TextInput(attrs={'placeholder': 'e.g. Coach, Teacher, Neighbour, Journalist'}),
-            'nominator_phone': forms.TextInput(attrs={'placeholder': 'Your phone number', 'inputmode': 'tel'}),
+            'nominator_phone': forms.TextInput(attrs={'placeholder': 'Your 10-digit mobile number', **MOBILE_WIDGET_ATTRS}),
             'nominator_email': forms.EmailInput(attrs={'placeholder': 'you@example.com (optional)'}),
         }
         help_texts = {
@@ -153,7 +149,7 @@ class PartnerInquiryForm(forms.ModelForm):
             'contact_person': forms.TextInput(attrs={'placeholder': 'Full name'}),
             'designation': forms.TextInput(attrs={'placeholder': 'e.g. Head of CSR, Marketing Director'}),
             'work_email': forms.EmailInput(attrs={'placeholder': 'name@organization.com'}),
-            'phone': forms.TextInput(attrs={'placeholder': 'Phone number', 'inputmode': 'tel'}),
+            'phone': forms.TextInput(attrs={'placeholder': '10-digit mobile number', **MOBILE_WIDGET_ATTRS}),
             'partnership_interest': forms.RadioSelect,
         }
 

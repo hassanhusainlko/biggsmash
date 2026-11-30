@@ -65,6 +65,22 @@ if (!document.documentElement.classList.contains('intro-on') && !document.docume
   requestAnimationFrame(() => setTimeout(() => $('.hero2 [data-reveal], .hero2 .mask').forEach((el) => el.classList.add('in')), 120));
 }
 
+/* ---------- mobile number inputs (all forms): digits only, max 10, must start with 6–9 ---------- */
+/* Same rule as the server (core/validators.py). */
+const MOBILE_RE = /^[6-9]\d{9}$/;
+const MOBILE_MSG = 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
+$('input[data-mobile]').forEach((el) => {
+  const sync = () => {
+    let d = el.value.replace(/\D/g, '');                                       // keep digits only
+    if (d.length > 10 && /^(91|0)[6-9]\d{9}$/.test(d)) d = d.replace(/^(91|0)/, '');  // pasted with +91 / 0
+    if (d.length > 10) d = d.slice(0, 10);                                     // never more than 10 digits
+    if (el.value !== d) el.value = d;
+    el.setCustomValidity(d && !MOBILE_RE.test(d) ? MOBILE_MSG : '');
+  };
+  el.addEventListener('input', sync);
+  if (el.value) sync();
+});
+
 /* ---------- counters ---------- */
 const cio = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return; cio.unobserve(e.target);

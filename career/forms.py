@@ -1,5 +1,7 @@
 from django import forms
 
+from core.validators import MOBILE_WIDGET_ATTRS, clean_mobile
+
 from .models import JobApplication
 
 
@@ -15,17 +17,14 @@ class JobApplicationForm(forms.ModelForm):
             }),
             'mobile': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Your Mobile Number',
+                'placeholder': '10-digit mobile number',
                 'required': True,
+                **MOBILE_WIDGET_ATTRS,
             }),
         }
 
     def clean_mobile(self):
-        mobile = self.cleaned_data['mobile'].strip()
-        digits = mobile.replace('+', '').replace('-', '').replace(' ', '')
-        if not digits.isdigit() or not (10 <= len(digits) <= 15):
-            raise forms.ValidationError('Enter a valid mobile number (10 to 15 digits).')
-        return mobile
+        return clean_mobile(self.cleaned_data.get('mobile'))
 
     def clean_resume(self):
         resume = self.cleaned_data['resume']

@@ -144,7 +144,7 @@
   const MSG = {
     required: 'This field is required.',
     choice: 'Please choose an option.',
-    phone: 'Enter a valid phone number (10 to 15 digits).',
+    phone: 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.',
     email: 'Enter a valid email address.',
     url: 'Enter a valid URL.',
     age: 'Enter an age between 1 and 120.',
@@ -155,7 +155,7 @@
     thirdParty: 'This field is required for third-party nominations.',
   };
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  const isPhone = (v) => /^\d{10,15}$/.test(v.replace(/[+\-\s]/g, ''));
+  const isPhone = (v) => /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, ''));
   const wordCount = (v) => (v.trim() ? v.trim().split(/\s+/).length : 0);
   const withScheme = (v) => (/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `https://${v}`);
   const isUrl = (v) => {

@@ -1,3 +1,4 @@
+import re
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -116,7 +117,7 @@ class PartnerInquiryTests(TestCase):
         response = self.client.post(self.url, {**self.VALID, 'phone': '12', 'partnership_interest': ''})
         self.assertEqual(response.status_code, 200)
         self.assertFalse(PartnerInquiry.objects.exists())
-        self.assertContains(response, 'Enter a valid phone number')
+        self.assertContains(response, 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.')
 
 
 class LaureateIntroTests(TestCase):
@@ -135,3 +136,40 @@ class LaureateIntroTests(TestCase):
         self.assertNotContains(response, 'id="lintro"')
         self.assertNotContains(response, 'Laureate_Logo.mp4')
         self.assertNotIn('laureate_intro_seen', response.cookies)
+
+
+class LaureateMobileRuleTests(TestCase):
+    """Every mobile field on the nomination and partner forms: exactly 10 digits, starting with 6–9."""
+    MSG = 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.'
+    BAD = ('98765432101', '987654321', '5876543210', '1234567890', '+919876543210')
+
+    def test_nomination_mobile_fields(self):
+        url = reverse('laureate_nominate')
+        for field in ('nominee_phone', 'nominator_phone', 'reference_phone'):
+            for bad in self.BAD:
+                response = self.client.post(url, {**VALID, field: bad})
+                self.assertContains(response, self.MSG, msg_prefix=f'{field}={bad}')
+        self.assertFalse(Nomination.objects.exists())
+
+    def test_nomination_saves_clean_10_digits(self):
+        response = self.client.post(reverse('laureate_nominate'), {**VALID, 'nominee_phone': '98765-43210', 'reference_phone': '7012345678'})
+        self.assertEqual(response.status_code, 302)
+        n = Nomination.objects.get()
+        self.assertEqual((n.nominee_phone, n.reference_phone), ('9876543210', '7012345678'))
+
+    def test_partner_mobile(self):
+        from .models import PartnerInquiry
+        url = reverse('laureate_partner')
+        data = dict(PartnerInquiryTests.VALID)
+        for bad in self.BAD:
+            self.assertContains(self.client.post(url, {**data, 'phone': bad}), self.MSG, msg_prefix=bad)
+        self.assertFalse(PartnerInquiry.objects.exists())
+        self.assertEqual(self.client.post(url, {**data, 'phone': '6000000000'}).status_code, 302)
+
+    def test_mobile_inputs_carry_browser_rule(self):
+        html = self.client.get(reverse('laureate_nominate')).content.decode()
+        for field in ('nominee_phone', 'nominator_phone', 'reference_phone'):
+            tag = re.search(rf'<input[^>]*name="{field}"[^>]*>', html).group(0)
+            self.assertIn('data-mobile', tag)
+            self.assertIn('pattern="[6-9][0-9]{9}"', tag)
+            self.assertIn('inputmode="numeric"', tag)
