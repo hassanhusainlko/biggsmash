@@ -5,12 +5,15 @@
 {% block description %}Nominations open December 1, 2026. Nominate a grassroots achiever from Bihar for The Bihar Laureate — zero fee to nominate or be honored.{% endblock %}
 
 {% block content %}
-<section class="pagehero" style="min-height:56svh">
+<section class="pagehero nomhero" style="min-height:56svh">
   <div class="blob f" data-parallax="-0.4" style="width:380px;height:380px;right:10%;top:22%"></div>
-  <div class="wrap">
+  <div class="wrap nomhero-in">
+    <div class="nomhero-copy">
     <div class="eyebrow" data-reveal="up">Nominations open December 1, 2026</div>
     <h1 style="margin-top:26px;font-size:clamp(44px,7.4vw,112px)"><span class="mask"><span>Nominate a</span></span><span class="mask"><span style="--i:1"><em>grassroots achiever.</em></span></span></h1>
     <p class="lead" data-reveal="up" data-i="3">Do you know someone from Bihar who achieved what seemed impossible? Or have you built an extraordinary journey through sheer perseverance? Submit a nomination below. There is <b>zero fee</b> to nominate or be honored.</p>
+    </div>
+    <a class="lhero-logo nomhero-logo" href="{% url 'bihar_laureate' %}" data-reveal="zoom" data-i="1" aria-label="About The Bihar Laureate"><img src="{% static 'assets/img/bihar-laureate-logo-lg.png' %}" alt="The Bihar Laureate logo" width="780" height="640" fetchpriority="high" decoding="async"></a>
   </div>
 </section>
 

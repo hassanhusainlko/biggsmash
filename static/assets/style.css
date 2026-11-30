@@ -816,8 +816,6 @@ body.lpop-open{overflow:hidden}
 .lpromo{position:relative;overflow:hidden;color:#fff;padding-block:clamp(64px,8vw,110px);
   background:radial-gradient(120% 140% at 0% 0%,#3d0119 0%,transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(255,204,0,.14) 0%,transparent 60%),linear-gradient(135deg,#1a0009 0%,#740230 100%);
   border-top:3px solid var(--gold)}
-.lpromo-photo{position:absolute;inset:0 0 0 42%;background-size:cover;background-position:center 45%;opacity:.38;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%)}
 .lpromo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,204,0,.08) 45%,transparent 60%);background-size:250% 100%;animation:lpromoShine 7s linear infinite}
 @keyframes lpromoShine{from{background-position:150% 0}to{background-position:-100% 0}}
 .lpromo-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(36px,5vw,80px);align-items:center}
@@ -841,7 +839,7 @@ body.lpop-open{overflow:hidden}
 .lpromo-stats li:hover{transform:translateY(-4px);background:rgba(255,204,0,.12);border-color:rgba(255,204,0,.5)}
 .lpromo-stats b{display:block;font:400 clamp(40px,4.4vw,62px)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
 .lpromo-stats span{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82)}
-@media(max-width:960px){.lpromo-in{grid-template-columns:1fr}.lpromo-photo{inset:0;opacity:.22;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%);mask-image:linear-gradient(180deg,transparent 0%,#000 70%)}}
+@media(max-width:960px){.lpromo-in{grid-template-columns:1fr}}
 @media(max-width:600px){.lpromo-cta .btn{width:100%;justify-content:center}.lpromo-stats{gap:10px}.lpromo-stats li{padding:18px 16px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.lpromo::after,.lpromo-count::before{animation:none}}
 /* popup: three buttons */
@@ -879,3 +877,54 @@ html.lintro-on,html.lintro-on body{overflow:hidden}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
   mask-composite:intersect}
+
+/* ---------- The Bihar Laureate logo in place of the Patna photo ---------- */
+/* Laureate page hero: gradient background + logo medallion */
+.lhero-bg{background:radial-gradient(55% 65% at 78% 48%,rgba(255,204,0,.22) 0%,transparent 62%),radial-gradient(80% 90% at 0% 0%,#4a0420 0%,transparent 60%),linear-gradient(135deg,#14000a 0%,#4d0220 55%,#740230 100%)}
+.laureate-hero .shade{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 55%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,.45) 0%,transparent 35%)}
+.laureate-hero .hero2-in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.laureate-hero .hero2-copy{max-width:none}
+.lhero-logo{justify-self:center;width:min(100%,440px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#fff 0%,#fffaf0 58%,#f4e2b0 100%);
+  box-shadow:0 0 0 2px rgba(255,204,0,.6),0 0 0 16px rgba(255,204,0,.08),0 0 80px 10px rgba(255,204,0,.18),0 40px 90px -30px rgba(0,0,0,.7)}
+.lhero-logo img{width:80%;height:auto}
+@media(max-width:960px){
+  .laureate-hero .hero2-in{grid-template-columns:1fr;gap:28px}
+  .lhero-logo{order:-1;justify-self:start;width:170px}
+}
+@media(max-width:600px){.lhero-logo{width:132px;box-shadow:0 0 0 2px rgba(255,204,0,.6),0 0 0 10px rgba(255,204,0,.08),0 20px 50px -20px rgba(0,0,0,.7)}}
+
+/* Popup header */
+.lpop-media.lpop-logo{display:grid;place-items:center;height:210px;background:radial-gradient(circle at 50% 55%,#fff 0%,#fffaf0 50%,#f2dca0 100%)}
+.lpop-media.lpop-logo::after{display:none}
+.lpop-logo img{position:relative;z-index:1;height:168px;width:auto}
+.lpop-logo .lpop-pill{top:16px;bottom:auto;left:18px}
+@media(max-width:520px){.lpop-media.lpop-logo{height:168px;padding-top:26px}.lpop-logo img{height:118px}}
+
+/* Home promo band: logo watermark + badge */
+.lpromo-mark{position:absolute;right:-4%;top:50%;width:min(60vw,820px);aspect-ratio:780/640;translate:0 -50%;background:center/contain no-repeat;filter:brightness(0) invert(1);opacity:.07;pointer-events:none}
+.lpromo-logo{height:56px;width:auto;padding:5px 9px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(255,204,0,.5),0 10px 24px -10px rgba(0,0,0,.5)}
+@media(max-width:960px){.lpromo-mark{right:-30%;width:120vw;opacity:.05}}
+/* popup: keep the logo clear of the "Nominations open" tag */
+.lpop-media.lpop-logo{height:auto;padding:54px 20px 18px;place-items:end center}
+.lpop-logo img{height:150px}
+@media(max-width:520px){.lpop-media.lpop-logo{height:auto;padding:54px 16px 14px}.lpop-logo img{height:112px}}
+/* promo on small screens: watermark sits low, behind the stat cards, not behind the text */
+@media(max-width:960px){.lpromo-mark{top:auto;bottom:-4%;translate:0 0;right:-22%;width:110vw;opacity:.05}}
+
+/* Nomination page hero: Bihar Laureate logo medallion (light background) */
+.nomhero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:1}
+.nomhero-copy{min-width:0}
+.nomhero-logo{width:min(100%,340px);justify-self:end;
+  box-shadow:0 0 0 2px rgba(255,204,0,.75),0 0 0 14px rgba(255,204,0,.12),0 30px 70px -28px rgba(116,2,48,.45);transition:transform .4s var(--out),box-shadow .4s}
+.nomhero-logo:hover{transform:translateY(-4px) rotate(-2deg);box-shadow:0 0 0 2px var(--gold),0 0 0 16px rgba(255,204,0,.18),0 36px 80px -28px rgba(116,2,48,.55)}
+@media(max-width:960px){
+  .nomhero-in{grid-template-columns:1fr;gap:24px}
+  .nomhero-logo{order:-1;justify-self:start;width:150px}
+}
+@media(max-width:600px){.nomhero-logo{width:116px;box-shadow:0 0 0 2px rgba(255,204,0,.75),0 0 0 9px rgba(255,204,0,.12),0 18px 40px -18px rgba(116,2,48,.45)}}
+/* nomination hero: centre the soft maroon halo behind the logo */
+.nomhero .blob{right:calc(var(--pad) - 20px)!important;top:50%!important;width:380px!important;height:380px!important;margin-top:-150px}
+@media(max-width:960px){.nomhero .blob{right:auto!important;left:calc(var(--pad) - 30px);top:96px!important;margin-top:0;width:210px!important;height:210px!important}}
+@media(max-width:600px){.nomhero .blob{top:86px!important;width:176px!important;height:176px!important}}
+@media(max-width:960px){.nomhero .blob{display:none}}

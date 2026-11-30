@@ -1,7 +1,8 @@
 {% load static %}
 <!-- The Bihar Laureate promo popup (home page) -->
 <dialog class="lpop" id="laureatePop" aria-labelledby="lpopTitle" aria-describedby="lpopText">
-  <div class="lpop-media" style="background-image:url({% static 'assets/img/patna.jpg' %})">
+  <div class="lpop-media lpop-logo">
+    <img src="{% static 'assets/img/bihar-laureate-logo-md.png' %}" alt="The Bihar Laureate logo" width="366" height="300" decoding="async">
     <form method="dialog"><button class="lpop-x" value="close" aria-label="Close">&times;</button></form>
     <span class="lpop-pill">Nominations open Dec 1, 2026</span>
   </div>

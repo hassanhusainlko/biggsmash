@@ -49,7 +49,7 @@ else { document.documentElement.classList.add('lintro-on'); }
 <!-- HERO — The Bihar Laureate -->
 <section class="hero2 laureate-hero" aria-label="The Bihar Laureate">
   <div class="slides" data-parallax="0.18">
-    <div class="slide on" role="img" aria-label="Patna, the host city" style="background-image:url({% static 'assets/img/patna.jpg' %});background-position:center 45%"></div>
+    <div class="slide on lhero-bg" aria-hidden="true"></div>
   </div>
   <div class="shade"></div>
   <div class="wrap hero2-in">
@@ -60,6 +60,7 @@ else { document.documentElement.classList.add('lintro-on'); }
       <p class="hero2-sub" data-reveal="up" data-i="3">Across the 38 districts of Bihar, ordinary individuals are achieving what once seemed impossible—forging excellence out of adversity, lifting communities, and carrying the spirit of this historic land onto national and global pedestals. The Bihar Laureate brings their untold stories into the light, uniting self-made grassroots champions and iconic figures on one dignified stage of earned respect.</p>
       <div class="cta" data-reveal="up" data-i="4"><a class="btn" href="{% url 'laureate_nominate' %}">Submit a Nomination <span>→</span></a><a class="btn ghost" href="{% url 'laureate_partner' %}">Partner with us <span>→</span></a></div>
     </div>
+    <div class="lhero-logo" data-reveal="zoom" data-i="1"><img src="{% static 'assets/img/bihar-laureate-logo-lg.png' %}" alt="The Bihar Laureate logo" width="780" height="640" fetchpriority="high" decoding="async"></div>
   </div>
   <div class="hero2-foot"><span>38 districts · One stage</span><span>March 2027 · Patna</span></div>
 </section>
