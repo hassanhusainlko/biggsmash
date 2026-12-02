@@ -20,6 +20,7 @@ class ContactFormTests(TestCase):
         self.assertContains(response, 'name="contact"')
         self.assertContains(response, 'type="radio" name="visitor_type" value="government"')
         self.assertContains(response, 'href="tel:+918787471137"')
+        self.assertContains(response, 'href="tel:+918210690025"', count=2)  # contact details + footer
         self.assertNotContains(response, 'data-demo')
 
     def test_email_enquiry_is_saved_and_confirmed(self):

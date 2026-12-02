@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Please slow down — Biggsmash Outreach{% endblock %}
+
+{% block content %}
+<section class="pagehero" style="min-height:60svh">
+  <div class="wrap">
+    <div class="eyebrow">Too many attempts</div>
+    {% if reason == 'admin' %}
+    <h1 style="margin-top:26px;font-size:clamp(40px,6vw,88px)">Login temporarily <em>locked.</em></h1>
+    <p class="lead" style="margin-top:28px">There have been too many failed login attempts from your connection. For security, please wait about {{ minutes }} minute{{ minutes|pluralize }} before trying again.</p>
+    {% else %}
+    <h1 style="margin-top:26px;font-size:clamp(40px,6vw,88px)">Please try again <em>shortly.</em></h1>
+    <p class="lead" style="margin-top:28px">We’ve received several submissions from your connection in a short time. Please wait about {{ minutes }} minute{{ minutes|pluralize }} and try again — or reach us directly at <a href="tel:+918787471137">8787471137</a> / <a href="tel:+918210690025">8210690025</a> or <a href="mailto:dhirajkumar@biggsmashoutreach.com">dhirajkumar@biggsmashoutreach.com</a>.</p>
+    <p style="margin-top:34px"><a class="btn" href="{% url 'home' %}">Back to home <span>→</span></a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

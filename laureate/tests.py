@@ -105,6 +105,8 @@ class PartnerInquiryTests(TestCase):
         self.assertContains(response, 'not a routine event sponsorship')
         self.assertContains(response, 'Associate Partner')
         self.assertContains(response, 'Request the 2027 Partnership Deck')
+        for link in ('tel:+918787471137', 'tel:+918210690025', 'mailto:dhirajkumar@biggsmashoutreach.com'):
+            self.assertContains(response, f'href="{link}"')
 
     def test_valid_inquiry_is_saved(self):
         from .models import PartnerInquiry
@@ -138,6 +140,7 @@ class LaureateIntroTests(TestCase):
         self.assertNotIn('laureate_intro_seen', response.cookies)
 
 
+@override_settings(RATELIMIT_ENABLED=False)  # posts many times on purpose
 class LaureateMobileRuleTests(TestCase):
     """Every mobile field on the nomination and partner forms: exactly 10 digits, starting with 6–9."""
     MSG = 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.'

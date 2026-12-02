@@ -2,9 +2,12 @@ from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
+from core.ratelimit import ratelimit
+
 from .forms import ContactForm
 
 
+@ratelimit('contact', '10/h')
 def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)

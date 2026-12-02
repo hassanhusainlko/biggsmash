@@ -70,11 +70,32 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.ratelimit.AdminLoginThrottleMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = "biggsmash.urls"
+
+# ---------- Rate limiting (core/ratelimit.py) ----------
+# Counters are kept in a database table (shared by all gunicorn workers, survives restarts).
+# Create the table once with:  python manage.py createcachetable   (docker-entrypoint.sh does this).
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "ratelimit": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_ratelimit_cache",
+    },
+}
+RATELIMIT_ENABLED = os.getenv("RATELIMIT_ENABLED", "True").lower() in {"1", "true", "yes"}
+# Where to find the visitor's real IP, in order. The live site is Cloudflare -> nginx -> gunicorn:
+# Cloudflare sends CF-Connecting-IP; nginx sets X-Real-IP. If the site is ever served without
+# Cloudflare, set CLIENT_IP_HEADERS=HTTP_X_REAL_IP,REMOTE_ADDR so a forged CF header can't be used.
+CLIENT_IP_HEADERS = [
+    h.strip() for h in os.getenv(
+        "CLIENT_IP_HEADERS", "HTTP_CF_CONNECTING_IP,HTTP_X_REAL_IP,REMOTE_ADDR"
+    ).split(",") if h.strip()
+]
 
 TEMPLATES = [
     {

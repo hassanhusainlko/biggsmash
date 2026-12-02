@@ -928,3 +928,7 @@ html.lintro-on,html.lintro-on body{overflow:hidden}
 @media(max-width:960px){.nomhero .blob{right:auto!important;left:calc(var(--pad) - 30px);top:96px!important;margin-top:0;width:210px!important;height:210px!important}}
 @media(max-width:600px){.nomhero .blob{top:86px!important;width:176px!important;height:176px!important}}
 @media(max-width:960px){.nomhero .blob{display:none}}
+
+/* Partner page: direct contact block */
+.pcontact{margin-top:48px}
+.pcontact-lead{margin:12px 0 20px;color:var(--muted)}

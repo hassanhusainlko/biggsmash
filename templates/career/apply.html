@@ -49,6 +49,7 @@
         {% if form.resume.errors %}<span style="color:var(--signal);font-size:13px;letter-spacing:0;text-transform:none">{{ form.resume.errors.0 }}</span>{% endif %}
       </label>
 
+      {% include 'partials/_honeypot.html' %}
       <button class="btn" type="submit">Submit application <span>→</span></button>
     </form>
   </div>

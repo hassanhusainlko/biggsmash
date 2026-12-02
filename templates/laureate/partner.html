@@ -26,6 +26,17 @@
         <div><span>Venue</span><b>Patna, Bihar</b></div>
         <div><span>Tiers</span><b>Title Sponsor · Powered By · Associate Partner</b></div>
       </div>
+
+      <div class="pcontact" data-reveal="up">
+        <div class="eyebrow">Prefer to talk?</div>
+        <p class="pcontact-lead">Speak directly with our partnerships team.</p>
+        <div class="det">
+          <div><span>Mobile</span><b><a href="tel:+918787471137">8787471137</a></b></div>
+          <div><span>Mobile II</span><b><a href="tel:+918210690025">8210690025</a></b></div>
+          <div><span>Email</span><b><a href="mailto:dhirajkumar@biggsmashoutreach.com">dhirajkumar@biggsmashoutreach.com</a></b></div>
+          <div><span>Hours</span><b>Monday – Saturday · 09:00 AM – 07:00 PM IST</b></div>
+        </div>
+      </div>
     </div>
 
     {% if messages %}
@@ -52,6 +63,7 @@
         </div>
         {% if form.partnership_interest.errors %}<span class="ferr">{{ form.partnership_interest.errors.0 }}</span>{% endif %}
       </div>
+      {% include 'partials/_honeypot.html' %}
       <button class="btn wide" type="submit">Request the 2027 Partnership Deck <span>→</span></button>
     </form>
     {% endif %}

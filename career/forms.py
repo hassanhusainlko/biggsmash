@@ -1,11 +1,12 @@
 from django import forms
 
+from core.forms import HoneypotFormMixin
 from core.validators import MOBILE_WIDGET_ATTRS, clean_mobile
 
 from .models import JobApplication
 
 
-class JobApplicationForm(forms.ModelForm):
+class JobApplicationForm(HoneypotFormMixin, forms.ModelForm):
     class Meta:
         model = JobApplication
         fields = ['name', 'mobile', 'resume']

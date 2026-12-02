@@ -2,6 +2,7 @@ import os
 
 from django import forms
 
+from core.forms import HoneypotFormMixin
 from core.validators import MOBILE_WIDGET_ATTRS, clean_mobile
 
 from .models import Nomination, PartnerInquiry
@@ -16,7 +17,7 @@ def _clean_phone(value, required=True):
     return clean_mobile(value, required=required)
 
 
-class NominationForm(forms.ModelForm):
+class NominationForm(HoneypotFormMixin, forms.ModelForm):
     link_1 = forms.URLField(label='Supporting link', assume_scheme='https', widget=forms.URLInput(
         attrs={'placeholder': 'https://… news article, YouTube video or federation record'}))
     link_2 = forms.URLField(label='Another link (optional)', required=False, assume_scheme='https',
@@ -140,7 +141,7 @@ class NominationForm(forms.ModelForm):
         return nomination
 
 
-class PartnerInquiryForm(forms.ModelForm):
+class PartnerInquiryForm(HoneypotFormMixin, forms.ModelForm):
     class Meta:
         model = PartnerInquiry
         fields = ['organization_name', 'contact_person', 'designation', 'work_email', 'phone', 'partnership_interest']

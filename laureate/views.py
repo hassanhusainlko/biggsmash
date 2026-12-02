@@ -2,6 +2,8 @@ from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
+from core.ratelimit import ratelimit
+
 from .forms import NominationForm, PartnerInquiryForm
 
 
@@ -24,15 +26,18 @@ def index(request):
     return response
 
 
+@ratelimit('partner', '10/h')
 def partner(request):
     if request.method == 'POST':
         form = PartnerInquiryForm(request.POST)
         if form.is_valid():
-            inquiry = form.save()
+            if not form.is_spam:  # bots that fill the hidden field see success, but nothing is saved
+                form.save()
+            data = form.cleaned_data
             messages.success(
                 request,
-                f'Thank you, {inquiry.contact_person}. Your request for the 2027 Partnership Deck '
-                f'has been received — our partnerships team will email it to {inquiry.work_email} shortly.',
+                f'Thank you, {data["contact_person"]}. Your request for the 2027 Partnership Deck '
+                f'has been received — our partnerships team will email it to {data["work_email"]} shortly.',
             )
             return redirect(f"{reverse('laureate_partner')}#inquiry")
     else:
@@ -41,14 +46,16 @@ def partner(request):
     return render(request, 'laureate/partner.html', {'form': form})
 
 
+@ratelimit('nominate', '10/h')
 def nominate(request):
     if request.method == 'POST':
         form = NominationForm(request.POST, request.FILES)
         if form.is_valid():
-            nomination = form.save()
+            if not form.is_spam:  # bots that fill the hidden field see success, but nothing is saved
+                form.save()
             messages.success(
                 request,
-                f'Thank you! The nomination for {nomination.nominee_name} has been received. '
+                f'Thank you! The nomination for {form.cleaned_data["nominee_name"]} has been received. '
                 'Every entry goes through independent ground verification — our team will '
                 'reach out if we need more details.',
             )

@@ -116,6 +116,7 @@
         {% if form.declaration.errors %}<span class="ferr wide">{{ form.declaration.errors.0 }}</span>{% endif %}
       </fieldset>
 
+      {% include 'partials/_honeypot.html' %}
       <div class="stepnav">
         <button type="button" class="btn ghost" data-prev>← Back</button>
         <span class="stepcount" aria-live="polite"></span>
